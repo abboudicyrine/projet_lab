@@ -1,1 +1,47 @@
-<p>about works!</p>
+<section id="about" class="about-section">
+    <div class="about-container">
+        <!-- Main Intro -->
+        <div class="about-header">
+            <span class="section-badge">Notre Identité</span>
+            <h2 class="section-title">À propos de LabMed Tunisie</h2>
+            <p class="section-subtitle">
+                Un laboratoire moderne dédié à la précision, la qualité et la confiance.
+            </p>
+            <p class="section-description">
+                LabMed Tunisie accompagne les patients et les professionnels de santé avec des analyses médicales fiables, 
+                des équipements modernes et une équipe qualifiée engagée pour votre bien-être.
+            </p>
+        </div>
+
+        <!-- Pillars -->
+        <div class="pillars-grid">
+            <div *ngFor="let pillar of pillars" class="pillar-card">
+                <div class="pillar-icon">
+                    <i [class]="pillar.icon"></i>
+                </div>
+                <h3 class="pillar-title">{{ pillar.title }}</h3>
+                <p class="pillar-text">{{ pillar.description }}</p>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-container">
+            <div class="team-header">
+                <h3 class="team-title">Notre Équipe</h3>
+                <div class="title-divider"></div>
+            </div>
+            
+            <div class="team-grid">
+                <div *ngFor="let member of team" class="member-card">
+                    <div class="member-avatar">
+                        <i [class]="member.icon"></i>
+                    </div>
+                    <div class="member-info">
+                        <h4 class="member-name">{{ member.name }}</h4>
+                        <span class="member-role">{{ member.role }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
