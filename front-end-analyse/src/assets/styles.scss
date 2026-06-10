@@ -1,0 +1,32 @@
+@use 'primeicons/primeicons.css';
+@use '@/assets/layout/layout.scss';
+@use '@/assets/demo/demo.scss';
+
+:root {
+    --primary-color: #0F2D52;
+    --secondary-color: #C8A96B;
+    --bg-color: #F5F7FA;
+    --text-color: #2D3748;
+    --white: #FFFFFF;
+    --primary-hover: #1a4a82;
+    --secondary-hover: #b6985a;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+}
+
+/* Global PrimeNG Overrides */
+.p-button {
+    &.p-button-primary {
+        background: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        &:hover {
+            background: var(--primary-hover) !important;
+            border-color: var(--primary-hover) !important;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+<div class="header-wrapper">
+    <div class="header-container">
+        <p-menubar [model]="items" class="custom-menubar">
+            <ng-template pTemplate="start">
+                <div class="logo-container" (click)="scrollTo('hero')">
+                    <span class="logo-text">LabMed <span class="logo-highlight">Tunisie</span></span>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="end">
+                <button 
+                    pButton 
+                    pRipple 
+                    label="Rendez-vous" 
+                    icon="pi pi-calendar" 
+                    class="p-button-rounded appointment-btn" 
+                    (click)="scrollTo('contact')">
+                </button>
+            </ng-template>
+        </p-menubar>
+    </div>
+</div>
