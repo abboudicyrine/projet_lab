@@ -11,7 +11,7 @@ import { RippleModule } from 'primeng/ripple';
   styleUrl: './hero.scss',
 })
 export class Hero {
-    scrollTo(sectionId: string) {
+    public scrollTo(sectionId: string) {
         const element = document.getElementById(sectionId);
         if (element) {
             const headerOffset = 85;

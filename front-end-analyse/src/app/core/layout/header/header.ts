@@ -14,7 +14,7 @@ import { RippleModule } from 'primeng/ripple';
   styleUrl: './header.scss',
 })
 export class Header implements OnInit {
-  items: MenuItem[] | undefined;
+  public items: MenuItem[] | undefined;
 
   ngOnInit() {
     this.items = [
@@ -27,7 +27,7 @@ export class Header implements OnInit {
     ];
   }
 
-  scrollTo(sectionId: string) {
+  public scrollTo(sectionId: string) {
     const element = document.getElementById(sectionId);
     if (element) {
       const headerOffset = 85;

@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './about.scss',
 })
 export class About {
-  biologist = {
+  public biologist: any = {
     name: 'Dr. Jamila OUERTANI',
     title: 'épouse GHODBANE',
     qualifications: [
@@ -19,14 +19,14 @@ export class About {
     convention: 'Conventionné CNAM'
   };
 
-  location = {
+  public location: any = {
     address: 'Av. 14 Janvier, Immeuble Dorret El Mourouj 6',
     details: 'Bloc A, 2ème étage',
     city: '2074 El Mourouj 6, Ben Arous, Tunisie',
     phones: ['+216 79 402 336', '+216 55 363 223']
   };
 
-  features = [
+  public features: any[] = [
     {
       title: 'Précision Diagnostique',
       description: 'Analyses médicales réalisées avec rigueur sous la supervision directe du pharmacien biologiste.',

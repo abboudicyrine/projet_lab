@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './services.scss',
 })
 export class Services {
-  services = [
+  public services: any[] = [
     {
       title: 'Analyses Sanguines',
       description: 'Bilan complet, glycémie, cholestérol et autres paramètres essentiels.',

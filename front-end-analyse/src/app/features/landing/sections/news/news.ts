@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './news.scss',
 })
 export class News {
-  newsItems = [
+  public newsItems: any[] = [
     {
       title: 'Accréditation ISO 15189',
       category: 'Certification',

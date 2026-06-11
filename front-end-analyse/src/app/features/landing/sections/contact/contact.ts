@@ -14,7 +14,7 @@ import { RippleModule } from 'primeng/ripple';
   styleUrl: './contact.scss',
 })
 export class Contact {
-  contactInfo = {
+  public contactInfo: any = {
     address: 'Av. 14 Janvier, Immeuble Dorret El Mourouj 6',
     details: 'Bloc A, 2ème étage',
     city: '2074 El Mourouj 6, Ben Arous, Tunisie',
@@ -22,8 +22,7 @@ export class Contact {
     assurance: 'Conventionné CNAM'
   };
 
-  onSubmit() {
-    // Logique d'envoi du formulaire à implémenter si nécessaire
+  public onSubmit() {
     console.log('Formulaire envoyé');
   }
 }
