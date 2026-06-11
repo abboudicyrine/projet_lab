@@ -9,28 +9,38 @@ import { CommonModule } from '@angular/common';
   styleUrl: './about.scss',
 })
 export class About {
-  pillars = [
+  biologist = {
+    name: 'Dr. Jamila OUERTANI',
+    title: 'épouse GHODBANE',
+    qualifications: [
+      'Docteur en Pharmacie',
+      'Pharmacien Biologiste'
+    ],
+    convention: 'Conventionné CNAM'
+  };
+
+  location = {
+    address: 'Av. 14 Janvier, Immeuble Dorret El Mourouj 6',
+    details: 'Bloc A, 2ème étage',
+    city: '2074 El Mourouj 6, Ben Arous, Tunisie',
+    phones: ['+216 79 402 336', '+216 55 363 223']
+  };
+
+  features = [
     {
-      title: 'Expertise Médicale',
-      description: 'Une équipe de biologistes hautement qualifiés pour interpréter vos résultats avec précision.',
-      icon: 'pi pi-user-plus'
+      title: 'Précision Diagnostique',
+      description: 'Analyses médicales réalisées avec rigueur sous la supervision directe du pharmacien biologiste.',
+      icon: 'pi pi-check-circle'
     },
     {
-      title: 'Équipements Modernes',
-      description: 'Des technologies de pointe automatisées pour garantir fiabilité et rapidité d’exécution.',
-      icon: 'pi pi-cog'
+      title: 'Qualité & Éthique',
+      description: 'Respect strict des normes de sécurité et de confidentialité pour chaque patient.',
+      icon: 'pi pi-shield'
     },
     {
-      title: 'Qualité Certifiée',
-      description: 'Un engagement strict envers les normes de qualité internationales pour chaque analyse.',
+      title: 'Expertise Reconnue',
+      description: 'Une pratique basée sur des années d’expérience en biologie médicale.',
       icon: 'pi pi-verified'
     }
-  ];
-
-  team = [
-    { name: 'Dr. Yassine Ben Salem', role: 'Biologiste Médical', icon: 'pi pi-user' },
-    { name: 'Mme. Cyrine Ammar', role: 'Responsable Qualité', icon: 'pi pi-shield' },
-    { name: 'Mr. Ahmed Dridi', role: 'Technicien de Laboratoire', icon: 'pi pi-database' },
-    { name: 'Mme. Ines Khemiri', role: 'Assistante Accueil Patients', icon: 'pi pi-users' }
   ];
 }

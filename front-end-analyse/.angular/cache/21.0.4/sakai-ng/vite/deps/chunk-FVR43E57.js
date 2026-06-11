@@ -1,10 +1,14 @@
 import {
+  Bind,
+  BindModule
+} from "./chunk-5WYKKQCT.js";
+import {
   BaseComponent,
   PARENT_INSTANCE
-} from "./chunk-GATKIXUS.js";
+} from "./chunk-NG6UJK74.js";
 import {
   BaseStyle
-} from "./chunk-NVAPCCRX.js";
+} from "./chunk-OBYNZ27I.js";
 import {
   P,
   R,
@@ -12,33 +16,28 @@ import {
   U,
   W,
   f,
-  k2 as k,
   l,
-  s2 as s,
+  s,
   s3 as s2,
   x
-} from "./chunk-NGZ2XKRY.js";
+} from "./chunk-ZIHLH7TI.js";
 import {
   CommonModule
-} from "./chunk-OQ3IE4IF.js";
+} from "./chunk-ZXNKUNRS.js";
 import {
   ChangeDetectionStrategy,
   Component,
   Directive,
-  ElementRef,
   Injectable,
   InjectionToken,
   Input,
   NgModule,
-  Renderer2,
   ViewEncapsulation,
   booleanAttribute,
-  computed,
   effect,
   inject,
   input,
   setClassMetadata,
-  signal,
   ɵɵHostDirectivesFeature,
   ɵɵInheritDefinitionFeature,
   ɵɵProvidersFeature,
@@ -50,7 +49,6 @@ import {
   ɵɵdefineInjectable,
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
-  ɵɵdirectiveInject,
   ɵɵdomElement,
   ɵɵdomElementEnd,
   ɵɵdomElementStart,
@@ -59,151 +57,14 @@ import {
   ɵɵnamespaceSVG,
   ɵɵprojection,
   ɵɵprojectionDef,
-  ɵɵstyleMap,
   ɵɵstyleProp,
   ɵɵtext,
   ɵɵtextInterpolate
-} from "./chunk-S5MJPXMI.js";
+} from "./chunk-GVI4AEVM.js";
 import {
-  __objRest,
   __spreadProps,
   __spreadValues
 } from "./chunk-GOMI4DH3.js";
-
-// node_modules/primeng/fesm2022/primeng-bind.mjs
-var Bind = class _Bind {
-  el;
-  renderer;
-  /**
-   * Dynamic attributes, properties, and event listeners to be applied to the host element.
-   * @group Props
-   */
-  pBind = input(void 0, ...ngDevMode ? [{
-    debugName: "pBind"
-  }] : []);
-  _attrs = signal(void 0, ...ngDevMode ? [{
-    debugName: "_attrs"
-  }] : []);
-  attrs = computed(() => this._attrs() || this.pBind(), ...ngDevMode ? [{
-    debugName: "attrs"
-  }] : []);
-  styles = computed(() => this.attrs()?.style, ...ngDevMode ? [{
-    debugName: "styles"
-  }] : []);
-  classes = computed(() => f(this.attrs()?.class), ...ngDevMode ? [{
-    debugName: "classes"
-  }] : []);
-  listeners = [];
-  constructor(el, renderer) {
-    this.el = el;
-    this.renderer = renderer;
-    effect(() => {
-      const _a = this.attrs() || {}, {
-        style: style3,
-        class: className
-      } = _a, rest = __objRest(_a, [
-        "style",
-        "class"
-      ]);
-      for (const [key, value] of Object.entries(rest)) {
-        if (key.startsWith("on") && typeof value === "function") {
-          const eventName = key.slice(2).toLowerCase();
-          if (!this.listeners.some((l2) => l2.eventName === eventName)) {
-            const unlisten = this.renderer.listen(this.el.nativeElement, eventName, value);
-            this.listeners.push({
-              eventName,
-              unlisten
-            });
-          }
-        } else if (value === null || value === void 0) {
-          this.renderer.removeAttribute(this.el.nativeElement, key);
-        } else {
-          this.renderer.setAttribute(this.el.nativeElement, key, value.toString());
-          if (key in this.el.nativeElement) {
-            this.el.nativeElement[key] = value;
-          }
-        }
-      }
-    });
-  }
-  ngOnDestroy() {
-    this.clearListeners();
-  }
-  setAttrs(attrs) {
-    if (!k(this._attrs(), attrs)) {
-      this._attrs.set(attrs);
-    }
-  }
-  clearListeners() {
-    this.listeners.forEach(({
-      unlisten
-    }) => unlisten());
-    this.listeners = [];
-  }
-  static ɵfac = function Bind_Factory(__ngFactoryType__) {
-    return new (__ngFactoryType__ || _Bind)(ɵɵdirectiveInject(ElementRef), ɵɵdirectiveInject(Renderer2));
-  };
-  static ɵdir = ɵɵdefineDirective({
-    type: _Bind,
-    selectors: [["", "pBind", ""]],
-    hostVars: 4,
-    hostBindings: function Bind_HostBindings(rf, ctx) {
-      if (rf & 2) {
-        ɵɵstyleMap(ctx.styles());
-        ɵɵclassMap(ctx.classes());
-      }
-    },
-    inputs: {
-      pBind: [1, "pBind"]
-    }
-  });
-};
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Bind, [{
-    type: Directive,
-    args: [{
-      selector: "[pBind]",
-      standalone: true,
-      host: {
-        "[style]": "styles()",
-        "[class]": "classes()"
-      }
-    }]
-  }], () => [{
-    type: ElementRef
-  }, {
-    type: Renderer2
-  }], {
-    pBind: [{
-      type: Input,
-      args: [{
-        isSignal: true,
-        alias: "pBind",
-        required: false
-      }]
-    }]
-  });
-})();
-var BindModule = class _BindModule {
-  static ɵfac = function BindModule_Factory(__ngFactoryType__) {
-    return new (__ngFactoryType__ || _BindModule)();
-  };
-  static ɵmod = ɵɵdefineNgModule({
-    type: _BindModule,
-    imports: [Bind],
-    exports: [Bind]
-  });
-  static ɵinj = ɵɵdefineInjector({});
-};
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(BindModule, [{
-    type: NgModule,
-    args: [{
-      imports: [Bind],
-      exports: [Bind]
-    }]
-  }], null, null);
-})();
 
 // node_modules/@primeuix/styles/dist/badge/index.mjs
 var style = "\n    .p-badge {\n        display: inline-flex;\n        border-radius: dt('badge.border.radius');\n        align-items: center;\n        justify-content: center;\n        padding: dt('badge.padding');\n        background: dt('badge.primary.background');\n        color: dt('badge.primary.color');\n        font-size: dt('badge.font.size');\n        font-weight: dt('badge.font.weight');\n        min-width: dt('badge.min.width');\n        height: dt('badge.height');\n    }\n\n    .p-badge-dot {\n        width: dt('badge.dot.size');\n        min-width: dt('badge.dot.size');\n        height: dt('badge.dot.size');\n        border-radius: 50%;\n        padding: 0;\n    }\n\n    .p-badge-circle {\n        padding: 0;\n        border-radius: 50%;\n    }\n\n    .p-badge-secondary {\n        background: dt('badge.secondary.background');\n        color: dt('badge.secondary.color');\n    }\n\n    .p-badge-success {\n        background: dt('badge.success.background');\n        color: dt('badge.success.color');\n    }\n\n    .p-badge-info {\n        background: dt('badge.info.background');\n        color: dt('badge.info.color');\n    }\n\n    .p-badge-warn {\n        background: dt('badge.warn.background');\n        color: dt('badge.warn.color');\n    }\n\n    .p-badge-danger {\n        background: dt('badge.danger.background');\n        color: dt('badge.danger.color');\n    }\n\n    .p-badge-contrast {\n        background: dt('badge.contrast.background');\n        color: dt('badge.contrast.color');\n    }\n\n    .p-badge-sm {\n        font-size: dt('badge.sm.font.size');\n        min-width: dt('badge.sm.min.width');\n        height: dt('badge.sm.height');\n    }\n\n    .p-badge-lg {\n        font-size: dt('badge.lg.font.size');\n        min-width: dt('badge.lg.min.width');\n        height: dt('badge.lg.height');\n    }\n\n    .p-badge-xl {\n        font-size: dt('badge.xl.font.size');\n        min-width: dt('badge.xl.min.width');\n        height: dt('badge.xl.height');\n    }\n";
@@ -4555,8 +4416,6 @@ var ConnectedOverlayScrollHandler = class {
 export {
   DomHandler,
   ConnectedOverlayScrollHandler,
-  Bind,
-  BindModule,
   Badge,
   BadgeModule,
   AngleDownIcon,
@@ -4564,4 +4423,4 @@ export {
   BarsIcon,
   SpinnerIcon
 };
-//# sourceMappingURL=chunk-O3J4LNIJ.js.map
+//# sourceMappingURL=chunk-FVR43E57.js.map

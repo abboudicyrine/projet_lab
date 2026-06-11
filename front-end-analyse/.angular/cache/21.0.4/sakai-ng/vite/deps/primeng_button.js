@@ -1,34 +1,41 @@
 import {
   Badge,
   BadgeModule,
-  Bind,
   DomHandler,
   SpinnerIcon
-} from "./chunk-O3J4LNIJ.js";
+} from "./chunk-FVR43E57.js";
+import {
+  Ripple
+} from "./chunk-L5FDHSUM.js";
+import {
+  Fluid
+} from "./chunk-NNWVIU3C.js";
+import {
+  Bind
+} from "./chunk-5WYKKQCT.js";
 import {
   BaseComponent,
-  PARENT_INSTANCE,
-  Ripple
-} from "./chunk-GATKIXUS.js";
+  PARENT_INSTANCE
+} from "./chunk-NG6UJK74.js";
 import {
   BaseStyle
-} from "./chunk-NVAPCCRX.js";
+} from "./chunk-OBYNZ27I.js";
 import {
   PrimeTemplate,
   SharedModule,
   U,
   W,
   l,
-  z
-} from "./chunk-NGZ2XKRY.js";
+  z2 as z
+} from "./chunk-ZIHLH7TI.js";
 import {
   CommonModule,
   NgIf,
   NgStyle,
   NgTemplateOutlet,
   isPlatformBrowser
-} from "./chunk-OQ3IE4IF.js";
-import "./chunk-BZPFIU5P.js";
+} from "./chunk-ZXNKUNRS.js";
+import "./chunk-G2QGOXFP.js";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -88,7 +95,7 @@ import {
   ɵɵtemplate,
   ɵɵtext,
   ɵɵtextInterpolate
-} from "./chunk-S5MJPXMI.js";
+} from "./chunk-GVI4AEVM.js";
 import {
   __spreadProps,
   __spreadValues
@@ -180,130 +187,6 @@ var AutoFocusModule = class _AutoFocusModule {
     args: [{
       imports: [AutoFocus],
       exports: [AutoFocus]
-    }]
-  }], null, null);
-})();
-
-// node_modules/primeng/fesm2022/primeng-fluid.mjs
-var _c0 = ["*"];
-var classes = {
-  root: "p-fluid"
-};
-var FluidStyle = class _FluidStyle extends BaseStyle {
-  name = "fluid";
-  classes = classes;
-  static ɵfac = /* @__PURE__ */ (() => {
-    let ɵFluidStyle_BaseFactory;
-    return function FluidStyle_Factory(__ngFactoryType__) {
-      return (ɵFluidStyle_BaseFactory || (ɵFluidStyle_BaseFactory = ɵɵgetInheritedFactory(_FluidStyle)))(__ngFactoryType__ || _FluidStyle);
-    };
-  })();
-  static ɵprov = ɵɵdefineInjectable({
-    token: _FluidStyle,
-    factory: _FluidStyle.ɵfac
-  });
-};
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(FluidStyle, [{
-    type: Injectable
-  }], null, null);
-})();
-var FluidClasses;
-(function(FluidClasses2) {
-  FluidClasses2["root"] = "p-fluid";
-})(FluidClasses || (FluidClasses = {}));
-var FLUID_INSTANCE = new InjectionToken("FLUID_INSTANCE");
-var Fluid = class _Fluid extends BaseComponent {
-  $pcFluid = inject(FLUID_INSTANCE, {
-    optional: true,
-    skipSelf: true
-  }) ?? void 0;
-  bindDirectiveInstance = inject(Bind, {
-    self: true
-  });
-  onAfterViewChecked() {
-    this.bindDirectiveInstance.setAttrs(this.ptms(["host", "root"]));
-  }
-  _componentStyle = inject(FluidStyle);
-  static ɵfac = /* @__PURE__ */ (() => {
-    let ɵFluid_BaseFactory;
-    return function Fluid_Factory(__ngFactoryType__) {
-      return (ɵFluid_BaseFactory || (ɵFluid_BaseFactory = ɵɵgetInheritedFactory(_Fluid)))(__ngFactoryType__ || _Fluid);
-    };
-  })();
-  static ɵcmp = ɵɵdefineComponent({
-    type: _Fluid,
-    selectors: [["p-fluid"]],
-    hostVars: 2,
-    hostBindings: function Fluid_HostBindings(rf, ctx) {
-      if (rf & 2) {
-        ɵɵclassMap(ctx.cx("root"));
-      }
-    },
-    features: [ɵɵProvidersFeature([FluidStyle, {
-      provide: FLUID_INSTANCE,
-      useExisting: _Fluid
-    }, {
-      provide: PARENT_INSTANCE,
-      useExisting: _Fluid
-    }]), ɵɵHostDirectivesFeature([Bind]), ɵɵInheritDefinitionFeature],
-    ngContentSelectors: _c0,
-    decls: 1,
-    vars: 0,
-    template: function Fluid_Template(rf, ctx) {
-      if (rf & 1) {
-        ɵɵprojectionDef();
-        ɵɵprojection(0);
-      }
-    },
-    dependencies: [CommonModule],
-    encapsulation: 2,
-    changeDetection: 0
-  });
-};
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Fluid, [{
-    type: Component,
-    args: [{
-      selector: "p-fluid",
-      template: ` <ng-content></ng-content> `,
-      standalone: true,
-      imports: [CommonModule],
-      changeDetection: ChangeDetectionStrategy.OnPush,
-      encapsulation: ViewEncapsulation.None,
-      providers: [FluidStyle, {
-        provide: FLUID_INSTANCE,
-        useExisting: Fluid
-      }, {
-        provide: PARENT_INSTANCE,
-        useExisting: Fluid
-      }],
-      host: {
-        "[class]": "cx('root')"
-      },
-      hostDirectives: [Bind]
-    }]
-  }], null, null);
-})();
-var FluidModule = class _FluidModule {
-  static ɵfac = function FluidModule_Factory(__ngFactoryType__) {
-    return new (__ngFactoryType__ || _FluidModule)();
-  };
-  static ɵmod = ɵɵdefineNgModule({
-    type: _FluidModule,
-    imports: [Fluid],
-    exports: [Fluid]
-  });
-  static ɵinj = ɵɵdefineInjector({
-    imports: [Fluid]
-  });
-};
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(FluidModule, [{
-    type: NgModule,
-    args: [{
-      imports: [Fluid],
-      exports: [Fluid]
     }]
   }], null, null);
 })();
@@ -962,7 +845,7 @@ var style = `
 `;
 
 // node_modules/primeng/fesm2022/primeng-button.mjs
-var _c02 = ["content"];
+var _c0 = ["content"];
 var _c1 = ["loadingicon"];
 var _c2 = ["icon"];
 var _c3 = ["*"];
@@ -1097,7 +980,7 @@ function Button_p_badge_6_Template(rf, ctx) {
     ɵɵproperty("value", ctx_r0.badge || (ctx_r0.buttonProps == null ? null : ctx_r0.buttonProps.badge))("severity", ctx_r0.badgeSeverity || (ctx_r0.buttonProps == null ? null : ctx_r0.buttonProps.badgeSeverity))("pt", ctx_r0.ptm("pcBadge"))("unstyled", ctx_r0.unstyled());
   }
 }
-var classes2 = {
+var classes = {
   root: ({
     instance
   }) => ["p-button p-component", {
@@ -1135,7 +1018,7 @@ var classes2 = {
 var ButtonStyle = class _ButtonStyle extends BaseStyle {
   name = "button";
   style = style;
-  classes = classes2;
+  classes = classes;
   static ɵfac = /* @__PURE__ */ (() => {
     let ɵButtonStyle_BaseFactory;
     return function ButtonStyle_Factory(__ngFactoryType__) {
@@ -2179,7 +2062,7 @@ var Button = class _Button extends BaseComponent {
     selectors: [["p-button"]],
     contentQueries: function Button_ContentQueries(rf, ctx, dirIndex) {
       if (rf & 1) {
-        ɵɵcontentQuery(dirIndex, _c02, 5)(dirIndex, _c1, 5)(dirIndex, _c2, 5)(dirIndex, PrimeTemplate, 4);
+        ɵɵcontentQuery(dirIndex, _c0, 5)(dirIndex, _c1, 5)(dirIndex, _c2, 5)(dirIndex, PrimeTemplate, 4);
       }
       if (rf & 2) {
         let _t;

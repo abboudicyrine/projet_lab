@@ -1,1 +1,86 @@
-<p>contact works!</p>
+<section id="contact" class="contact-section">
+    <div class="contact-container">
+        <div class="section-header">
+            <span class="section-badge">Contact & Rendez-vous</span>
+            <h2 class="section-title">Nous contacter</h2>
+            <p class="section-subtitle">
+                Notre équipe est à votre disposition pour toute information ou prise de rendez-vous.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Information Column -->
+            <div class="info-column">
+                <div class="info-card">
+                    <div class="assurance-badge">
+                        <i class="pi pi-verified"></i> {{ contactInfo.assurance }}
+                    </div>
+                    
+                    <div class="info-group">
+                        <div class="info-icon">
+                            <i class="pi pi-map-marker"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Adresse</h3>
+                            <p>{{ contactInfo.address }}</p>
+                            <p>{{ contactInfo.details }}</p>
+                            <p><strong>{{ contactInfo.city }}</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="info-group">
+                        <div class="info-icon">
+                            <i class="pi pi-phone"></i>
+                        </div>
+                        <div class="info-text">
+                            <h3>Téléphones</h3>
+                            <p *ngFor="let phone of contactInfo.phones">{{ phone }}</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-actions">
+                        <a href="tel:+21679402336" class="action-btn call-btn">
+                            <i class="pi pi-phone"></i> Appeler le laboratoire
+                        </a>
+                        <a href="https://wa.me/21655363223" target="_blank" class="action-btn whatsapp-btn">
+                            <i class="pi pi-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Column -->
+            <div class="form-column">
+                <div class="form-card">
+                    <h3>Demander un rendez-vous</h3>
+                    <form (ngSubmit)="onSubmit()" class="appointment-form">
+                        <div class="p-fluid">
+                            <div class="field">
+                                <span class="p-input-icon-left">
+                                    <i class="pi pi-user"></i>
+                                    <input pInputText type="text" placeholder="Nom complet" />
+                                </span>
+                            </div>
+                            <div class="field">
+                                <span class="p-input-icon-left">
+                                    <i class="pi pi-phone"></i>
+                                    <input pInputText type="text" placeholder="Numéro de téléphone" />
+                                </span>
+                            </div>
+                            <div class="field">
+                                <span class="p-input-icon-left">
+                                    <i class="pi pi-calendar"></i>
+                                    <input pInputText type="text" placeholder="Date souhaitée" />
+                                </span>
+                            </div>
+                            <div class="field">
+                                <textarea pTextarea [rows]="4" placeholder="Votre message ou précisions..."></textarea>
+                            </div>
+                            <button pButton pRipple label="Envoyer la demande" class="submit-btn"></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

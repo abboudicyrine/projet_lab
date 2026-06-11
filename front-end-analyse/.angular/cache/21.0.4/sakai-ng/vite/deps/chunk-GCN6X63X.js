@@ -1,17 +1,17 @@
 import {
-  withHttpTransferCache
-} from "./chunk-WKV5UXOR.js";
-import {
   CommonModule,
   PLATFORM_BROWSER_ID
-} from "./chunk-OQ3IE4IF.js";
+} from "./chunk-ZXNKUNRS.js";
+import {
+  withHttpTransferCache
+} from "./chunk-VTKCBJRI.js";
 import {
   DomAdapter,
   XhrFactory,
   getDOM,
   parseCookieValue,
   setRootDomAdapter
-} from "./chunk-BZPFIU5P.js";
+} from "./chunk-G2QGOXFP.js";
 import {
   APP_ID,
   ApplicationModule,
@@ -71,7 +71,7 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-S5MJPXMI.js";
+} from "./chunk-GVI4AEVM.js";
 import {
   __spreadValues
 } from "./chunk-GOMI4DH3.js";
@@ -1745,4 +1745,4 @@ export {
   provideClientHydration,
   VERSION
 };
-//# sourceMappingURL=chunk-BHCXPCUD.js.map
+//# sourceMappingURL=chunk-GCN6X63X.js.map
