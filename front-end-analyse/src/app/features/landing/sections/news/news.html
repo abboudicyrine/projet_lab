@@ -1,0 +1,26 @@
+<section id="news" class="news-section">
+    <div class="news-container">
+        <div class="section-header">
+            <span class="section-badge">Actualités & Excellence</span>
+            <h2 class="section-title">Nouveautés & Certifications</h2>
+            <p class="section-subtitle">
+                Restez informé des dernières avancées technologiques et des certifications qualité de notre laboratoire.
+            </p>
+        </div>
+
+        <div class="news-grid">
+            <div *ngFor="let item of newsItems" class="news-card">
+                <div class="news-image-placeholder">
+                    <span class="news-category">{{ item.category }}</span>
+                    <i [class]="item.icon"></i>
+                </div>
+                <div class="news-content">
+                    <span class="news-date">{{ item.date }}</span>
+                    <h3 class="news-title">{{ item.title }}</h3>
+                    <p class="news-description">{{ item.description }}</p>
+                    <button class="news-btn">Lire la suite</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
