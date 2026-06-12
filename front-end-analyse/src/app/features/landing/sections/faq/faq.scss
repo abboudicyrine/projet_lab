@@ -1,0 +1,180 @@
+.faq-section {
+  padding: 80px 20px;
+  background-color: var(--surface);
+
+  .faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 60px;
+
+    .faq-subtitle {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .faq-title {
+      color: var(--text);
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background-color: var(--accent);
+        border-radius: 2px;
+      }
+    }
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+
+    &:hover {
+      border-color: var(--primary);
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
+    }
+
+    &.active {
+      border-color: var(--primary);
+
+      .faq-question {
+        background-color: rgba(var(--primary), 0.03);
+        color: var(--primary);
+
+        .faq-icon {
+          transform: rotate(180deg);
+          color: var(--primary);
+        }
+      }
+
+      .faq-answer {
+        max-height: 500px;
+        padding: 20px 25px;
+        opacity: 1;
+        border-top: 1px solid var(--border);
+      }
+    }
+  }
+
+  .faq-question {
+    padding: 22px 25px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+
+    h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      transition: transform 0.4s ease, color 0.3s ease;
+    }
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 25px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    p {
+      margin: 0;
+      color: var(--text);
+      opacity: 0.8;
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+/* PrimeNG Accordion Overrides for Premium Medical Look */
+:host ::ng-deep {
+    .p-accordion {
+        .p-accordion-header {
+            margin-bottom: 1rem;
+            
+            .p-accordion-header-link {
+                background: #fff;
+                border: 1px solid var(--border);
+                color: var(--text);
+                border-radius: 12px;
+                padding: 1.5rem;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+
+                &:hover {
+                    border-color: var(--primary);
+                    color: var(--primary);
+                    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+                }
+                
+                &:focus {
+                    box-shadow: 0 0 0 0.2rem rgba(var(--primary), 0.15);
+                }
+            }
+        }
+
+        .p-accordion-tab-active {
+            .p-accordion-header {
+                .p-accordion-header-link {
+                    border-color: var(--primary);
+                    color: var(--primary);
+                    background-color: rgba(var(--primary), 0.03);
+                    border-bottom-right-radius: 0;
+                    border-bottom-left-radius: 0;
+                }
+            }
+            .p-accordion-content {
+                background: #fff;
+                border: 1px solid var(--primary);
+                border-top: none;
+                border-bottom-right-radius: 12px;
+                border-bottom-left-radius: 12px;
+                padding: 1.5rem;
+                color: var(--text);
+                opacity: 0.85;
+                line-height: 1.7;
+                font-size: 1.05rem;
+            }
+        }
+    }
+}

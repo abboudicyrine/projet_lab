@@ -1,1 +1,35 @@
-<p>faq works!</p>
+<section id="faq" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Questions fréquentes</h2>
+            <p class="text-lg text-gray-600">Tout ce que vous devez savoir sur vos analyses et le fonctionnement de notre laboratoire.</p>
+        </div>
+
+        <div class="space-y-4">
+            @for (item of faqItems; track $index) {
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                    <button 
+                        (click)="toggleItem($index)" 
+                        class="w-full flex items-center justify-between p-5 text-left transition-colors hover:bg-gray-50 focus:outline-none"
+                    >
+                        <span class="text-lg font-semibold text-gray-800">{{ item.question }}</span>
+                        <i 
+                            class="pi transition-transform duration-200" 
+                            [class.pi-chevron-down]="!item.isOpen" 
+                            [class.pi-chevron-up]="item.isOpen"
+                            [class.rotate-180]="item.isOpen"
+                        ></i>
+                    </button>
+                    
+                    @if (item.isOpen) {
+                        <div class="p-5 border-t border-gray-100 bg-white">
+                            <p class="text-gray-600 leading-relaxed">
+                                {{ item.answer }}
+                            </p>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>
