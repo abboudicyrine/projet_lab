@@ -7,14 +7,13 @@
     <div class="hero-container">
         <div class="hero-glass-card">
             <div class="hero-content">
-                <span class="hero-badge">Expertise Médicale de Pointe</span>
+                <span class="hero-badge">{{ labData.heroBadge }}</span>
                 <h1 class="hero-title">
                     Laboratoire d'Analyses Médicales <br>
-                    <span class="text-highlight">de Confiance</span>
+                    <span class="text-highlight">M6LAB</span>
                 </h1>
                 <p class="hero-subtitle">
-                    Des résultats précis, rapides et fiables pour votre santé. 
-                    Nous mettons l'innovation technologique au service de votre diagnostic avec des équipements de dernière génération.
+                    {{ labData.heroSubtitle }}
                 </p>
                 
                 <div class="hero-actions">
@@ -37,20 +36,13 @@
                 </div>
 
                 <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-value">15+</span>
-                        <span class="stat-label">ans d'expérience</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-value">25k+</span>
-                        <span class="stat-label">patients</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-value">98%</span>
-                        <span class="stat-label">satisfaction</span>
-                    </div>
+                    <ng-container *ngFor="let stat of labData.heroStats; let last = last">
+                        <div class="stat-item">
+                            <span class="stat-value">{{ stat.value }}</span>
+                            <span class="stat-label">{{ stat.label }}</span>
+                        </div>
+                        <div *ngIf="!last" class="stat-divider"></div>
+                    </ng-container>
                 </div>
             </div>
         </div>

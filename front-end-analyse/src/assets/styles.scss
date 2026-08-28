@@ -3,14 +3,30 @@
 @use '@/assets/demo/demo.scss';
 
 :root {
-    --primary: #4A8D8A;
-    --primary-dark: #446869;
-    --secondary: #5FAAA0;
-    --accent: #D8A645;
-    --text: #203547;
-    --surface: #F6F9F8;
-    --border: #DCE6E5;
+    /* M6LAB Color Palette */
+    --primary: #0F6B6D;
+    --primary-dark: #0A4F52;
+    --secondary: #2E7FA3;
+    --accent: #D9A441;
+    --success: #25D366;
+    --text: #10233A;
+    --text-muted: #617083;
+    --surface: #F6FAFA;
+    --card-bg: #FFFFFF;
+    --border: #DCE7E7;
     --white: #FFFFFF;
+
+    /* M6 Explicit Variables */
+    --m6-primary: #0F6B6D;
+    --m6-primary-dark: #0A4F52;
+    --m6-secondary: #2E7FA3;
+    --m6-accent: #D9A441;
+    --m6-success: #25D366;
+    --m6-bg: #F6FAFA;
+    --m6-card: #FFFFFF;
+    --m6-text: #10233A;
+    --m6-text-muted: #617083;
+    --m6-border: #DCE7E7;
 }
 
 body {

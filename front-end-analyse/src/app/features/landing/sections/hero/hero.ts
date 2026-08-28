@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
+import { LABORATORY_DATA } from '../../../../core/data/laboratory.data';
 
 @Component({
   selector: 'app-hero',
@@ -11,17 +12,19 @@ import { RippleModule } from 'primeng/ripple';
   styleUrl: './hero.scss',
 })
 export class Hero {
-    public scrollTo(sectionId: string) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            const headerOffset = 85;
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+  public labData = LABORATORY_DATA;
 
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-        }
+  public scrollTo(sectionId: string) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const headerOffset = 85;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
     }
+  }
 }

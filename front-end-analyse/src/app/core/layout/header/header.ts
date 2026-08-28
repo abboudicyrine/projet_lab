@@ -6,6 +6,8 @@ import { MenubarModule } from 'primeng/menubar';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
 
+import { LABORATORY_DATA } from '../../data/laboratory.data';
+
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -14,6 +16,7 @@ import { RippleModule } from 'primeng/ripple';
   styleUrl: './header.scss',
 })
 export class Header implements OnInit {
+  public labData = LABORATORY_DATA;
   public items: MenuItem[] | undefined;
 
   ngOnInit() {

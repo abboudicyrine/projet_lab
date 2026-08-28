@@ -4,21 +4,21 @@
             <!-- Column 1: Brand & Professional -->
             <div class="footer-brand">
                 <div class="logo-container" (click)="scrollTo('hero')">
-                    <img src="assets/images/logo.jpg" alt="LabMed Tunisie" class="logo-img">
-                    <span class="logo-text">LabMed <span class="logo-highlight">Tunisie</span></span>
+                    <img src="assets/images/logo.jpg" [alt]="labData.name" class="logo-img">
+                    <span class="logo-text">M6<span class="logo-highlight">LAB</span></span>
                 </div>
                 <div class="professional-info">
-                    <p class="prof-name">{{ professional.name }}</p>
-                    <p class="prof-title">{{ professional.title }}</p>
-                    <p class="prof-role" *ngFor="let role of professional.roles">{{ role }}</p>
+                    <p class="prof-name">{{ labData.biologist.name }}</p>
+                    <p class="prof-title" *ngIf="labData.biologist.spouseTitle">{{ labData.biologist.spouseTitle }}</p>
+                    <p class="prof-role" *ngFor="let qual of labData.biologist.qualifications">{{ qual }}</p>
                     <div class="prof-assurance">
-                        <i class="pi pi-verified"></i> {{ professional.assurance }}
+                        <i class="pi pi-verified"></i> {{ labData.biologist.cnamConvention }}
                     </div>
                 </div>
                 <div class="social-links">
-                    <a href="#" class="social-icon"><i class="pi pi-facebook"></i></a>
-                    <a href="https://wa.me/21655363223" target="_blank" class="social-icon"><i class="pi pi-whatsapp"></i></a>
-                    <a href="#" class="social-icon"><i class="pi pi-instagram"></i></a>
+                    <a [href]="labData.socialLinks.facebook || '#'" class="social-icon"><i class="pi pi-facebook"></i></a>
+                    <a [href]="labData.socialLinks.whatsapp" target="_blank" class="social-icon"><i class="pi pi-whatsapp"></i></a>
+                    <a [href]="labData.socialLinks.instagram || '#'" class="social-icon"><i class="pi pi-instagram"></i></a>
                 </div>
             </div>
 
@@ -42,21 +42,21 @@
                     <li>
                         <i class="pi pi-map-marker icon-accent"></i>
                         <div class="address-text">
-                            <p>{{ contact.address }}</p>
-                            <p>{{ contact.details }}</p>
-                            <p><strong>{{ contact.city }}</strong></p>
+                            <p>{{ labData.contact.address }}</p>
+                            <p>{{ labData.contact.buildingDetails }}</p>
+                            <p><strong>{{ labData.contact.city }} {{ labData.contact.postalCode }}, {{ labData.contact.country }}</strong></p>
                         </div>
                     </li>
-                    <li *ngFor="let phone of contact.phones">
-                        <i [class]="phone.label === 'Fixe' ? 'pi pi-phone icon-accent' : 'pi pi-whatsapp icon-accent'"></i>
-                        <a [href]="phone.link" class="phone-link">{{ phone.value }}</a>
+                    <li>
+                        <i class="pi pi-whatsapp icon-accent"></i>
+                        <a [href]="labData.socialLinks.whatsapp" target="_blank" class="phone-link">{{ labData.contact.phoneMobileWhatsApp }}</a>
                     </li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 LabMed Tunisie - Tous droits réservés.</p>
+            <p>&copy; {{ currentYear }} {{ labData.name }} - Tous droits réservés.</p>
             <div class="footer-legal">
                 <a href="#">Mentions Légales</a>
                 <span class="separator">|</span>

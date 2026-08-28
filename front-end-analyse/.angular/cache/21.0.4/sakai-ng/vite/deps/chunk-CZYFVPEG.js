@@ -1,6 +1,6 @@
 import {
   Title
-} from "./chunk-GCN6X63X.js";
+} from "./chunk-AJHPKN2U.js";
 import {
   HashLocationStrategy,
   Location,
@@ -5949,4 +5949,4 @@ export {
   mapToResolve,
   VERSION
 };
-//# sourceMappingURL=chunk-WPRDTDCJ.js.map
+//# sourceMappingURL=chunk-CZYFVPEG.js.map

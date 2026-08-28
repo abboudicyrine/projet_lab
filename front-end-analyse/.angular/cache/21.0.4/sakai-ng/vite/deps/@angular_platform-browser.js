@@ -34,9 +34,9 @@ import {
   withI18nSupport,
   withIncrementalHydration,
   withNoHttpTransferCache
-} from "./chunk-GCN6X63X.js";
-import "./chunk-ZXNKUNRS.js";
+} from "./chunk-AJHPKN2U.js";
 import "./chunk-VTKCBJRI.js";
+import "./chunk-ZXNKUNRS.js";
 import {
   getDOM
 } from "./chunk-G2QGOXFP.js";

@@ -1,10 +1,10 @@
 import {
+  withHttpTransferCache
+} from "./chunk-VTKCBJRI.js";
+import {
   CommonModule,
   PLATFORM_BROWSER_ID
 } from "./chunk-ZXNKUNRS.js";
-import {
-  withHttpTransferCache
-} from "./chunk-VTKCBJRI.js";
 import {
   DomAdapter,
   XhrFactory,
@@ -1745,4 +1745,4 @@ export {
   provideClientHydration,
   VERSION
 };
-//# sourceMappingURL=chunk-GCN6X63X.js.map
+//# sourceMappingURL=chunk-AJHPKN2U.js.map

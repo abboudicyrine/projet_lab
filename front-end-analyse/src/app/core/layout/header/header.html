@@ -3,8 +3,8 @@
         <p-menubar [model]="items" class="custom-menubar">
             <ng-template pTemplate="start">
                 <div class="logo-container" (click)="scrollTo('hero')">
-                    <img src="assets/images/logo.jpg" alt="LabMed Tunisie" class="logo-img">
-                    <span class="logo-text">LabMed <span class="logo-highlight">Tunisie</span></span>
+                    <img src="assets/images/logo.jpg" [alt]="labData.name" class="logo-img">
+                    <span class="logo-text">M6<span class="logo-highlight">LAB</span></span>
                 </div>
             </ng-template>
             <ng-template pTemplate="end">

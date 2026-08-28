@@ -1,7 +1,7 @@
 import {
   f,
-  k
-} from "./chunk-ZIHLH7TI.js";
+  k2 as k
+} from "./chunk-NN3GOK4N.js";
 import {
   Directive,
   ElementRef,
@@ -163,4 +163,4 @@ export {
   Bind,
   BindModule
 };
-//# sourceMappingURL=chunk-5WYKKQCT.js.map
+//# sourceMappingURL=chunk-FC5NDQW2.js.map

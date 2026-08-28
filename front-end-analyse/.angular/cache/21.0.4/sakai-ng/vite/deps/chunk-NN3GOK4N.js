@@ -366,6 +366,12 @@ function p2(e, t2) {
 function k2(e, t2, n2) {
   return n2 ? p2(e, n2) === p2(t2, n2) : y2(e, t2);
 }
+function q(e, t2) {
+  if (e != null && t2 && t2.length) {
+    for (let n2 of t2) if (k2(e, n2)) return true;
+  }
+  return false;
+}
 function i2(e, t2 = true) {
   return e instanceof Object && e.constructor === Object && (t2 || Object.keys(e).length !== 0);
 }
@@ -1350,47 +1356,48 @@ var TreeDragDropService = class _TreeDragDropService {
 })();
 
 export {
-  l2 as l,
-  c3 as c,
-  s2 as s,
-  k2 as k,
-  i2 as i,
-  M,
-  m,
-  a,
-  g,
-  F,
-  C2 as C,
-  z2 as z,
-  J,
-  G,
-  Y,
-  re,
-  s as s2,
   f,
   R,
   W,
   P,
   x,
   h,
-  k as k2,
+  k,
   $,
   v,
   ut,
   A,
   U,
   ht,
-  z as z2,
+  z,
   bt,
   Tt,
   K,
-  C as C2,
+  C,
   Rt,
   Yt,
   Zt,
   Gt,
   _t,
+  s,
   w,
+  l2 as l,
+  c3 as c,
+  s2,
+  k2,
+  q,
+  i2 as i,
+  M,
+  m,
+  a,
+  g,
+  F,
+  C2,
+  z2,
+  J,
+  G,
+  Y,
+  re,
   s3,
   ConfirmEventType,
   ConfirmationService,
@@ -1408,4 +1415,4 @@ export {
   TranslationKeys,
   TreeDragDropService
 };
-//# sourceMappingURL=chunk-ZIHLH7TI.js.map
+//# sourceMappingURL=chunk-NN3GOK4N.js.map

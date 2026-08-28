@@ -11,8 +11,8 @@ import {
   re,
   s,
   s2,
-  z
-} from "./chunk-ZIHLH7TI.js";
+  z2 as z
+} from "./chunk-NN3GOK4N.js";
 import {
   DOCUMENT,
   Injectable,
@@ -53,7 +53,7 @@ var v = (e, t) => {
   if (e != null && F2) for (var s3 of F2(e)) t.indexOf(s3) < 0 && be.call(e, s3) && (r[s3] = e[s3]);
   return r;
 };
-var at = s2();
+var at = s();
 var N = at;
 var k = /{([^}]*)}/g;
 var ne = /(\d+\s+[\+\-\*\/]\s+\d+)/g;
@@ -84,7 +84,7 @@ function Y2(e, t = "", r = "", s3 = [], i2) {
     if (G(a2, k)) {
       let n = a2.replaceAll(k, (l2) => {
         let c = l2.replace(/{|}/g, "").split(".").filter((m2) => !s3.some((d) => G(m2, d)));
-        return `var(${ae(r, re(c.join("-")))}${s(i2) ? `, ${i2}` : ""})`;
+        return `var(${ae(r, re(c.join("-")))}${s2(i2) ? `, ${i2}` : ""})`;
       });
       return G(n.replace(ie, "0"), ne) ? `calc(${n})` : n;
     }
@@ -188,8 +188,8 @@ var b = { regex: { rules: { class: { pattern: /^\.([a-zA-Z][\w-]*)$/, resolve(e)
 }, getCommon({ name: e = "", theme: t = {}, params: r, set: s3, defaults: i2 }) {
   var R, T, j, O, M, z2, V;
   let { preset: a2, options: n } = t, l2, o, c, m2, d, u, g;
-  if (s(a2) && n.transform !== "strict") {
-    let { primitive: L, semantic: te, extend: re2 } = a2, f = te || {}, { colorScheme: K } = f, A2 = v(f, ["colorScheme"]), x = re2 || {}, { colorScheme: X } = x, G2 = v(x, ["colorScheme"]), p = K || {}, { dark: U } = p, B = v(p, ["dark"]), y = X || {}, { dark: I } = y, H2 = v(y, ["dark"]), W = s(L) ? this._toVariables({ primitive: L }, n) : {}, q2 = s(A2) ? this._toVariables({ semantic: A2 }, n) : {}, Z = s(B) ? this._toVariables({ light: B }, n) : {}, pe = s(U) ? this._toVariables({ dark: U }, n) : {}, fe = s(G2) ? this._toVariables({ semantic: G2 }, n) : {}, ye = s(H2) ? this._toVariables({ light: H2 }, n) : {}, Se = s(I) ? this._toVariables({ dark: I }, n) : {}, [Me, ze] = [(R = W.declarations) != null ? R : "", W.tokens], [Ke, Xe] = [(T = q2.declarations) != null ? T : "", q2.tokens || []], [Ge, Ue] = [(j = Z.declarations) != null ? j : "", Z.tokens || []], [Be, Ie] = [(O = pe.declarations) != null ? O : "", pe.tokens || []], [He, We] = [(M = fe.declarations) != null ? M : "", fe.tokens || []], [qe, Ze] = [(z2 = ye.declarations) != null ? z2 : "", ye.tokens || []], [Fe, Je] = [(V = Se.declarations) != null ? V : "", Se.tokens || []];
+  if (s2(a2) && n.transform !== "strict") {
+    let { primitive: L, semantic: te, extend: re2 } = a2, f = te || {}, { colorScheme: K } = f, A2 = v(f, ["colorScheme"]), x = re2 || {}, { colorScheme: X } = x, G2 = v(x, ["colorScheme"]), p = K || {}, { dark: U } = p, B = v(p, ["dark"]), y = X || {}, { dark: I } = y, H2 = v(y, ["dark"]), W = s2(L) ? this._toVariables({ primitive: L }, n) : {}, q2 = s2(A2) ? this._toVariables({ semantic: A2 }, n) : {}, Z = s2(B) ? this._toVariables({ light: B }, n) : {}, pe = s2(U) ? this._toVariables({ dark: U }, n) : {}, fe = s2(G2) ? this._toVariables({ semantic: G2 }, n) : {}, ye = s2(H2) ? this._toVariables({ light: H2 }, n) : {}, Se = s2(I) ? this._toVariables({ dark: I }, n) : {}, [Me, ze] = [(R = W.declarations) != null ? R : "", W.tokens], [Ke, Xe] = [(T = q2.declarations) != null ? T : "", q2.tokens || []], [Ge, Ue] = [(j = Z.declarations) != null ? j : "", Z.tokens || []], [Be, Ie] = [(O = pe.declarations) != null ? O : "", pe.tokens || []], [He, We] = [(M = fe.declarations) != null ? M : "", fe.tokens || []], [qe, Ze] = [(z2 = ye.declarations) != null ? z2 : "", ye.tokens || []], [Fe, Je] = [(V = Se.declarations) != null ? V : "", Se.tokens || []];
     l2 = this.transformCSS(e, Me, "light", "variable", n, s3, i2), o = ze;
     let Qe = this.transformCSS(e, `${Ke}${Ge}`, "light", "variable", n, s3, i2), Ye = this.transformCSS(e, `${Be}`, "dark", "variable", n, s3, i2);
     c = `${Qe}${Ye}`, m2 = [.../* @__PURE__ */ new Set([...Xe, ...Ue, ...Ie])];
@@ -200,8 +200,8 @@ var b = { regex: { rules: { class: { pattern: /^\.([a-zA-Z][\w-]*)$/, resolve(e)
 }, getPreset({ name: e = "", preset: t = {}, options: r, params: s3, set: i2, defaults: a2, selector: n }) {
   var f, x, p;
   let l2, o, c;
-  if (s(t) && r.transform !== "strict") {
-    let y = e.replace("-directive", ""), m2 = t, { colorScheme: R, extend: T, css: j } = m2, O = v(m2, ["colorScheme", "extend", "css"]), d = T || {}, { colorScheme: M } = d, z2 = v(d, ["colorScheme"]), u = R || {}, { dark: V } = u, L = v(u, ["dark"]), g = M || {}, { dark: te } = g, re2 = v(g, ["dark"]), K = s(O) ? this._toVariables({ [y]: h(h({}, O), z2) }, r) : {}, A2 = s(L) ? this._toVariables({ [y]: h(h({}, L), re2) }, r) : {}, X = s(V) ? this._toVariables({ [y]: h(h({}, V), te) }, r) : {}, [G2, U] = [(f = K.declarations) != null ? f : "", K.tokens || []], [B, I] = [(x = A2.declarations) != null ? x : "", A2.tokens || []], [H2, W] = [(p = X.declarations) != null ? p : "", X.tokens || []], q2 = this.transformCSS(y, `${G2}${B}`, "light", "variable", r, i2, a2, n), Z = this.transformCSS(y, H2, "dark", "variable", r, i2, a2, n);
+  if (s2(t) && r.transform !== "strict") {
+    let y = e.replace("-directive", ""), m2 = t, { colorScheme: R, extend: T, css: j } = m2, O = v(m2, ["colorScheme", "extend", "css"]), d = T || {}, { colorScheme: M } = d, z2 = v(d, ["colorScheme"]), u = R || {}, { dark: V } = u, L = v(u, ["dark"]), g = M || {}, { dark: te } = g, re2 = v(g, ["dark"]), K = s2(O) ? this._toVariables({ [y]: h(h({}, O), z2) }, r) : {}, A2 = s2(L) ? this._toVariables({ [y]: h(h({}, L), re2) }, r) : {}, X = s2(V) ? this._toVariables({ [y]: h(h({}, V), te) }, r) : {}, [G2, U] = [(f = K.declarations) != null ? f : "", K.tokens || []], [B, I] = [(x = A2.declarations) != null ? x : "", A2.tokens || []], [H2, W] = [(p = X.declarations) != null ? p : "", X.tokens || []], q2 = this.transformCSS(y, `${G2}${B}`, "light", "variable", r, i2, a2, n), Z = this.transformCSS(y, H2, "dark", "variable", r, i2, a2, n);
     l2 = `${q2}${Z}`, o = [.../* @__PURE__ */ new Set([...U, ...I, ...W])], c = m(j, { dt: E });
   }
   return { css: l2, tokens: o, style: c };
@@ -272,17 +272,17 @@ var b = { regex: { rules: { class: { pattern: /^\.([a-zA-Z][\w-]*)$/, resolve(e)
     return o[m2] = d, o;
   }, void 0);
 }, getSelectorRule(e, t, r, s3) {
-  return r === "class" || r === "attr" ? C2(s(t) ? `${e}${t},${e} ${t}` : e, s3) : C2(e, C2(t != null ? t : ":root,:host", s3));
+  return r === "class" || r === "attr" ? C2(s2(t) ? `${e}${t},${e} ${t}` : e, s3) : C2(e, C2(t != null ? t : ":root,:host", s3));
 }, transformCSS(e, t, r, s3, i2 = {}, a2, n, l2) {
-  if (s(t)) {
+  if (s2(t)) {
     let { cssLayer: o } = i2;
     if (s3 !== "style") {
       let c = this.getColorSchemeOption(i2, n);
-      t = r === "dark" ? c.reduce((m2, { type: d, selector: u }) => (s(u) && (m2 += u.includes("[CSS]") ? u.replace("[CSS]", t) : this.getSelectorRule(u, l2, d, t)), m2), "") : C2(l2 != null ? l2 : ":root,:host", t);
+      t = r === "dark" ? c.reduce((m2, { type: d, selector: u }) => (s2(u) && (m2 += u.includes("[CSS]") ? u.replace("[CSS]", t) : this.getSelectorRule(u, l2, d, t)), m2), "") : C2(l2 != null ? l2 : ":root,:host", t);
     }
     if (o) {
       let c = { name: "primeui", order: "primeui" };
-      i(o) && (c.name = m(o.name, { name: e, type: s3 })), s(c.name) && (t = C2(`@layer ${c.name}`, t), a2 == null || a2.layerNames(c.name));
+      i(o) && (c.name = m(o.name, { name: e, type: s3 })), s2(c.name) && (t = C2(`@layer ${c.name}`, t), a2 == null || a2.layerNames(c.name));
     }
     return t;
   }
@@ -904,4 +904,4 @@ export {
   PRIME_NG_CONFIG,
   providePrimeNG
 };
-//# sourceMappingURL=chunk-OBYNZ27I.js.map
+//# sourceMappingURL=chunk-VO76GNNL.js.map

@@ -1,86 +1,358 @@
-<section id="contact" class="contact-section">
-    <div class="contact-container">
-        <div class="section-header">
-            <span class="section-badge">Contact & Rendez-vous</span>
-            <h2 class="section-title">Nous contacter</h2>
-            <p class="section-subtitle">
-                Notre équipe est à votre disposition pour toute information ou prise de rendez-vous.
+<section id="contact" class="contact-section py-20 bg-[#F6FAFA]">
+    <div class="contact-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Centered Header -->
+        <div class="section-header text-center max-w-3xl mx-auto mb-16">
+            <span class="section-badge inline-block px-4 py-1.5 bg-[#0F6B6D]/10 text-[#0F6B6D] rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                CONTACTEZ-NOUS
+            </span>
+            <h2 class="section-title text-3xl sm:text-4xl lg:text-5xl font-black text-[#10233A] mb-4 tracking-tight">
+                Nous sommes à votre écoute
+            </h2>
+            <p class="section-subtitle text-base sm:text-lg text-[#617083] leading-relaxed">
+                Notre équipe est à votre disposition à El Mourouj pour toute information ou prise de rendez-vous.
             </p>
         </div>
 
-        <div class="contact-grid">
-            <!-- Information Column -->
-            <div class="info-column">
-                <div class="info-card">
-                    <div class="assurance-badge">
-                        <i class="pi pi-verified"></i> {{ contactInfo.assurance }}
-                    </div>
+        <!-- 40% / 60% Grid -->
+        <div class="contact-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT COLUMN: Contact / Laboratory Info (40% -> lg:col-span-5) -->
+            <div class="lg:col-span-5 flex flex-col">
+                <div class="info-card bg-white rounded-[20px] p-6 sm:p-8 border border-[#DCE7E7] shadow-[0_10px_30px_rgba(15,107,109,0.06)] flex flex-col justify-between h-full">
                     
-                    <div class="info-group">
-                        <div class="info-icon">
-                            <i class="pi pi-map-marker"></i>
+                    <div>
+                        <!-- Top Brand Area -->
+                        <div class="brand-top mb-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#0F6B6D] opacity-90 block mb-1">
+                                Laboratoire d'Analyses Médicales
+                            </span>
+                            <h3 class="text-3xl font-black text-[#0F6B6D] tracking-tight mb-3">
+                                M6LAB
+                            </h3>
+
+                            <!-- Badges Row -->
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-yellow-50 border border-yellow-200 rounded-full text-xs font-bold text-yellow-800">
+                                    <span class="font-extrabold">4.6 / 5</span>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <i class="pi pi-star-fill" *ngFor="let s of [1,2,3,4,5]"></i>
+                                    </div>
+                                    <span class="text-gray-500 font-medium">9 avis Google</span>
+                                </div>
+                                <div class="inline-flex items-center gap-1 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-xs font-bold text-emerald-800">
+                                    <i class="pi pi-verified text-emerald-600"></i>
+                                    <span>Conventionné CNAM</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="info-text">
-                            <h3>Adresse</h3>
-                            <p>{{ contactInfo.address }}</p>
-                            <p>{{ contactInfo.details }}</p>
-                            <p><strong>{{ contactInfo.city }}</strong></p>
+
+                        <!-- Info Rows -->
+                        <div class="space-y-4">
+                            
+                            <!-- 1. Adresse -->
+                            <div class="info-item flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F6FAFA] border border-[#DCE7E7]">
+                                <div class="w-10 h-10 rounded-lg bg-[#0F6B6D] text-[#D9A441] flex items-center justify-center text-base shrink-0 mt-0.5">
+                                    <i class="pi pi-map-marker"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-[#10233A] uppercase tracking-wider mb-0.5">Adresse</h4>
+                                    <p class="text-xs text-[#617083] leading-relaxed">
+                                        Av. 14 janvier, immeuble Hamza, RDC<br>
+                                        Locaux 6+7, El Mourouj 2074, Tunisie
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- 2. Téléphone -->
+                            <div class="info-item flex items-center justify-between p-3.5 rounded-xl bg-[#F6FAFA] border border-[#DCE7E7]">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-lg bg-[#0F6B6D] text-[#D9A441] flex items-center justify-center text-base shrink-0">
+                                        <i class="pi pi-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-[#10233A] uppercase tracking-wider mb-0.5">Téléphone</h4>
+                                        <p class="text-sm font-bold text-[#0F6B6D]">55 363 223</p>
+                                    </div>
+                                </div>
+                                <a href="tel:+21655363223" class="px-3 py-1.5 bg-[#0F6B6D] hover:bg-[#0A4F52] text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+                                    <i class="pi pi-phone text-xs"></i> Appeler
+                                </a>
+                            </div>
+
+                            <!-- 3. WhatsApp -->
+                            <div class="info-item flex items-center justify-between p-3.5 rounded-xl bg-[#F6FAFA] border border-[#DCE7E7]">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-lg bg-[#25D366] text-white flex items-center justify-center text-base shrink-0">
+                                        <i class="pi pi-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-[#10233A] uppercase tracking-wider mb-0.5">WhatsApp</h4>
+                                        <p class="text-sm font-bold text-[#10233A]">55 363 223</p>
+                                    </div>
+                                </div>
+                                <a [href]="labData.socialLinks.whatsapp" target="_blank" class="px-3 py-1.5 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+                                    <i class="pi pi-whatsapp text-xs"></i> Discuter
+                                </a>
+                            </div>
+
+                            <!-- 4. Horaires d'ouverture (Grouped) -->
+                            <div class="info-item p-3.5 rounded-xl bg-[#F6FAFA] border border-[#DCE7E7]">
+                                <div class="flex items-center gap-2.5 mb-2">
+                                    <div class="w-7 h-7 rounded-md bg-[#0F6B6D] text-[#D9A441] flex items-center justify-center text-xs shrink-0">
+                                        <i class="pi pi-clock"></i>
+                                    </div>
+                                    <h4 class="text-xs font-bold text-[#10233A] uppercase tracking-wider">Horaires d'ouverture</h4>
+                                </div>
+                                
+                                <div class="space-y-1.5 text-xs pt-1">
+                                    <div *ngFor="let g of labData.openingHours.groupedSchedule" class="flex justify-between items-center py-0.5 border-b border-gray-100 last:border-0">
+                                        <span class="font-medium text-[#617083]">{{ g.days }}</span>
+                                        <span [class]="g.isClosed ? 'font-bold text-red-600' : 'font-bold text-[#0F6B6D]'">{{ g.hours }}</span>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
-                    <div class="info-group">
-                        <div class="info-icon">
-                            <i class="pi pi-phone"></i>
-                        </div>
-                        <div class="info-text">
-                            <h3>Téléphones</h3>
-                            <p *ngFor="let phone of contactInfo.phones">{{ phone }}</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-actions">
-                        <a href="tel:+21679402336" class="action-btn call-btn">
-                            <i class="pi pi-phone"></i> Appeler le laboratoire
-                        </a>
-                        <a href="https://wa.me/21655363223" target="_blank" class="action-btn whatsapp-btn">
-                            <i class="pi pi-whatsapp"></i> WhatsApp
-                        </a>
-                    </div>
                 </div>
             </div>
 
-            <!-- Form Column -->
-            <div class="form-column">
-                <div class="form-card">
-                    <h3>Demander un rendez-vous</h3>
-                    <form (ngSubmit)="onSubmit()" class="appointment-form">
-                        <div class="p-fluid">
-                            <div class="field">
-                                <span class="p-input-icon-left">
-                                    <i class="pi pi-user"></i>
-                                    <input pInputText type="text" placeholder="Nom complet" />
-                                </span>
-                            </div>
-                            <div class="field">
-                                <span class="p-input-icon-left">
-                                    <i class="pi pi-phone"></i>
-                                    <input pInputText type="text" placeholder="Numéro de téléphone" />
-                                </span>
-                            </div>
-                            <div class="field">
-                                <span class="p-input-icon-left">
-                                    <i class="pi pi-calendar"></i>
-                                    <input pInputText type="text" placeholder="Date souhaitée" />
-                                </span>
-                            </div>
-                            <div class="field">
-                                <textarea pTextarea [rows]="4" placeholder="Votre message ou précisions..."></textarea>
-                            </div>
-                            <button pButton pRipple label="Envoyer la demande" class="submit-btn"></button>
+            <!-- RIGHT COLUMN: Appointment Form Card (60% -> lg:col-span-7) -->
+            <div class="lg:col-span-7 flex flex-col">
+                <div class="form-card bg-white rounded-[20px] p-6 sm:p-8 border border-[#DCE7E7] shadow-[0_10px_30px_rgba(15,107,109,0.06)] h-full flex flex-col justify-between">
+                    
+                    <div>
+                        <div class="form-header mb-6">
+                            <h3 class="text-2xl sm:text-3xl font-black text-[#0F6B6D] tracking-tight mb-2">
+                                Prendre rendez-vous
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#617083] leading-relaxed">
+                                Remplissez le formulaire ci-dessous, nous vous recontacterons dans les plus brefs délais pour confirmer votre rendez-vous.
+                            </p>
                         </div>
-                    </form>
+
+                        <div *ngIf="successMessage" class="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+                            <i class="pi pi-check-circle text-emerald-600 text-lg"></i>
+                            <span>{{ successMessage }}</span>
+                        </div>
+
+                        <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()" class="space-y-4">
+                            
+                            <!-- 2-Column Grid on Desktop -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                
+                                <!-- Nom complet -->
+                                <div class="field-group">
+                                    <label for="fullName" class="block text-xs font-bold text-[#10233A] mb-1">
+                                        Nom complet <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i class="pi pi-user absolute left-3 top-1/2 -translate-y-1/2 text-[#D9A441] text-sm"></i>
+                                        <input 
+                                            id="fullName"
+                                            pInputText
+                                            type="text" 
+                                            formControlName="fullName"
+                                            placeholder="Nom et prénom"
+                                            class="w-full pl-9 pr-3 py-2.5 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs sm:text-sm text-[#10233A] focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition"
+                                            [class.border-red-500]="isFieldInvalid('fullName')"
+                                        />
+                                    </div>
+                                    <small *ngIf="isFieldInvalid('fullName') && appointmentForm.get('fullName')?.errors?.['required']" class="text-red-500 text-[11px] block mt-1">
+                                        Le nom complet est obligatoire.
+                                    </small>
+                                    <small *ngIf="isFieldInvalid('fullName') && appointmentForm.get('fullName')?.errors?.['minlength']" class="text-red-500 text-[11px] block mt-1">
+                                        Le nom doit contenir au moins 2 caractères.
+                                    </small>
+                                </div>
+
+                                <!-- Téléphone -->
+                                <div class="field-group">
+                                    <label for="phone" class="block text-xs font-bold text-[#10233A] mb-1">
+                                        Téléphone <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i class="pi pi-phone absolute left-3 top-1/2 -translate-y-1/2 text-[#D9A441] text-sm"></i>
+                                        <input 
+                                            id="phone"
+                                            pInputText
+                                            type="tel" 
+                                            formControlName="phone"
+                                            placeholder="Ex: 55 363 223"
+                                            class="w-full pl-9 pr-3 py-2.5 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs sm:text-sm text-[#10233A] focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition"
+                                            [class.border-red-500]="isFieldInvalid('phone')"
+                                        />
+                                    </div>
+                                    <small *ngIf="isFieldInvalid('phone') && appointmentForm.get('phone')?.errors?.['required']" class="text-red-500 text-[11px] block mt-1">
+                                        Le numéro de téléphone est obligatoire.
+                                    </small>
+                                    <small *ngIf="isFieldInvalid('phone') && appointmentForm.get('phone')?.errors?.['pattern']" class="text-red-500 text-[11px] block mt-1">
+                                        Veuillez saisir un numéro valide (ex: 55 363 223).
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                
+                                <!-- Email (Optionnel) -->
+                                <div class="field-group">
+                                    <label for="email" class="block text-xs font-bold text-[#10233A] mb-1">
+                                        Email <span class="text-gray-400 font-normal">(Optionnel)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i class="pi pi-envelope absolute left-3 top-1/2 -translate-y-1/2 text-[#D9A441] text-sm"></i>
+                                        <input 
+                                            id="email"
+                                            pInputText
+                                            type="email" 
+                                            formControlName="email"
+                                            placeholder="votre.email@exemple.com"
+                                            class="w-full pl-9 pr-3 py-2.5 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs sm:text-sm text-[#10233A] focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition"
+                                            [class.border-red-500]="isFieldInvalid('email')"
+                                        />
+                                    </div>
+                                    <small *ngIf="isFieldInvalid('email') && appointmentForm.get('email')?.errors?.['email']" class="text-red-500 text-[11px] block mt-1">
+                                        Veuillez saisir un email valide.
+                                    </small>
+                                </div>
+
+                                <!-- Service / Analyse -->
+                                <div class="field-group">
+                                    <label for="service" class="block text-xs font-bold text-[#10233A] mb-1">
+                                        Service / Analyse <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i class="pi pi-list absolute left-3 top-1/2 -translate-y-1/2 text-[#D9A441] text-sm pointer-events-none"></i>
+                                        <select 
+                                            id="service"
+                                            formControlName="service"
+                                            class="w-full pl-9 pr-8 py-2.5 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs sm:text-sm text-[#10233A] focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition appearance-none"
+                                            [class.border-red-500]="isFieldInvalid('service')"
+                                        >
+                                            <option value="" disabled selected>-- Sélectionnez un service --</option>
+                                            <option *ngFor="let s of availableServices" [value]="s.title">
+                                                {{ s.title }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <small *ngIf="isFieldInvalid('service')" class="text-red-500 text-[11px] block mt-1">
+                                        Veuillez sélectionner un service.
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                
+                                <!-- Date souhaitée -->
+                                <div class="field-group">
+                                    <label for="preferredDate" class="block text-xs font-bold text-[#10233A] mb-1">
+                                        Date souhaitée <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i class="pi pi-calendar absolute left-3 top-1/2 -translate-y-1/2 text-[#D9A441] text-sm"></i>
+                                        <input 
+                                            id="preferredDate"
+                                            pInputText
+                                            type="date" 
+                                            formControlName="preferredDate"
+                                            [min]="minDate"
+                                            class="w-full pl-9 pr-3 py-2.5 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs sm:text-sm text-[#10233A] focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition"
+                                            [class.border-red-500]="isFieldInvalid('preferredDate')"
+                                        />
+                                    </div>
+                                    <small *ngIf="isFieldInvalid('preferredDate')" class="text-red-500 text-[11px] block mt-1">
+                                        La date est obligatoire.
+                                    </small>
+                                </div>
+
+                                <!-- Heure souhaitée -->
+                                <div class="field-group">
+                                    <label for="preferredTime" class="block text-xs font-bold text-[#10233A] mb-1">
+                                        Heure souhaitée <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i class="pi pi-clock absolute left-3 top-1/2 -translate-y-1/2 text-[#D9A441] text-sm pointer-events-none"></i>
+                                        <select 
+                                            id="preferredTime"
+                                            formControlName="preferredTime"
+                                            class="w-full pl-9 pr-8 py-2.5 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs sm:text-sm text-[#10233A] focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition appearance-none"
+                                            [class.border-red-500]="isFieldInvalid('preferredTime')"
+                                        >
+                                            <option value="" disabled selected>-- Heure --</option>
+                                            <option *ngFor="let time of availableTimeSlots" [value]="time">
+                                                {{ time }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <small *ngIf="isFieldInvalid('preferredTime')" class="text-red-500 text-[11px] block mt-1">
+                                        L'heure est obligatoire.
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <!-- Message (Optionnel) -->
+                            <div class="field-group">
+                                <label for="message" class="block text-xs font-bold text-[#10233A] mb-1">
+                                    Message <span class="text-gray-400 font-normal">(Optionnel)</span>
+                                </label>
+                                <textarea 
+                                    id="message"
+                                    pTextarea 
+                                    formControlName="message"
+                                    [rows]="3" 
+                                    placeholder="Précisions éventuelles..."
+                                    class="w-full p-3 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs sm:text-sm text-[#10233A] focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition resize-none"
+                                ></textarea>
+                                <small *ngIf="isFieldInvalid('message') && appointmentForm.get('message')?.errors?.['maxlength']" class="text-red-500 text-[11px] block mt-1">
+                                    Le message ne doit pas dépasser 500 caractères.
+                                </small>
+                            </div>
+
+                            <!-- Consent Checkbox -->
+                            <div class="pt-1">
+                                <div class="flex items-start gap-2.5">
+                                    <input 
+                                        type="checkbox" 
+                                        id="consent" 
+                                        formControlName="consent"
+                                        class="mt-0.5 h-4 w-4 text-[#0F6B6D] rounded border-[#DCE7E7] focus:ring-[#0F6B6D] accent-[#0F6B6D]"
+                                    />
+                                    <label for="consent" class="text-xs text-[#617083] leading-snug cursor-pointer select-none">
+                                        J'accepte d'être contacté par le laboratoire concernant ma demande. <span class="text-red-500">*</span>
+                                    </label>
+                                </div>
+                                <small *ngIf="isFieldInvalid('consent')" class="text-red-500 text-[11px] block mt-1">
+                                    Vous devez accepter d'être contacté pour soumettre la demande.
+                                </small>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button 
+                                pButton 
+                                pRipple 
+                                type="submit" 
+                                label="Envoyer ma demande" 
+                                icon="pi pi-send" 
+                                class="w-full py-3.5 bg-[#0F6B6D] hover:bg-[#0A4F52] text-white rounded-xl text-sm font-bold shadow-md transition-all duration-200 mt-3 flex items-center justify-center gap-2 border-none cursor-pointer">
+                            </button>
+
+                            <!-- Privacy Note -->
+                            <p class="text-center text-[11px] text-gray-400 mt-3 leading-normal">
+                                Vos informations sont confidentielles et utilisées uniquement pour le traitement de votre demande.
+                            </p>
+
+                        </form>
+                    </div>
+
                 </div>
             </div>
+
         </div>
+
     </div>
 </section>

@@ -1,9 +1,9 @@
 import {
   BaseComponent
-} from "./chunk-NG6UJK74.js";
+} from "./chunk-XH4VZ36F.js";
 import {
-  s
-} from "./chunk-ZIHLH7TI.js";
+  s2 as s
+} from "./chunk-NN3GOK4N.js";
 import {
   Directive,
   computed,
@@ -48,4 +48,4 @@ var BaseModelHolder = class _BaseModelHolder extends BaseComponent {
 export {
   BaseModelHolder
 };
-//# sourceMappingURL=chunk-LCBZPKF2.js.map
+//# sourceMappingURL=chunk-P52G2IN2.js.map

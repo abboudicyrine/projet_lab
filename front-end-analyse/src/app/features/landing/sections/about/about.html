@@ -9,14 +9,14 @@
                             <i class="pi pi-user"></i>
                         </div>
                         <div class="badge-cnam">
-                            <i class="pi pi-verified"></i> {{ biologist.convention }}
+                            <i class="pi pi-verified"></i> {{ labData.biologist.cnamConvention }}
                         </div>
                     </div>
                     <div class="profile-info">
-                        <h2 class="biologist-name">{{ biologist.name }}</h2>
-                        <p class="biologist-spouse">{{ biologist.title }}</p>
+                        <h2 class="biologist-name">{{ labData.biologist.name }}</h2>
+                        <p class="biologist-spouse" *ngIf="labData.biologist.spouseTitle">{{ labData.biologist.spouseTitle }}</p>
                         <div class="qualifications">
-                            <span *ngFor="let qual of biologist.qualifications" class="qual-badge">
+                            <span *ngFor="let qual of labData.biologist.qualifications" class="qual-badge">
                                 {{ qual }}
                             </span>
                         </div>
@@ -25,15 +25,16 @@
                         <div class="contact-item">
                             <i class="pi pi-map-marker"></i>
                             <div>
-                                <p>{{ location.address }}</p>
-                                <p>{{ location.details }}</p>
-                                <p><strong>{{ location.city }}</strong></p>
+                                <p>{{ labData.contact.address }}</p>
+                                <p>{{ labData.contact.buildingDetails }}</p>
+                                <p><strong>{{ labData.contact.postalCode }} {{ labData.contact.city }}, {{ labData.contact.governorate }}</strong></p>
                             </div>
                         </div>
                         <div class="contact-item">
                             <i class="pi pi-phone"></i>
                             <div>
-                                <p *ngFor="let phone of location.phones">{{ phone }}</p>
+                                <p>{{ labData.contact.phoneLandline }}</p>
+                                <p>{{ labData.contact.phoneMobileWhatsApp }}</p>
                             </div>
                         </div>
                     </div>
@@ -45,11 +46,11 @@
                 <span class="section-badge">Direction Médicale</span>
                 <h2 class="section-title">Votre Laboratoire de Confiance</h2>
                 <p class="section-description">
-                    Sous la direction du <strong>Dr. Jamila OUERTANI</strong>, notre laboratoire s'engage à fournir des analyses de biologie médicale de haute qualité. Nous mettons notre expertise au service de votre santé avec une approche personnalisée et éthique.
+                    Sous la direction du <strong>{{ labData.biologist.name }}</strong>, notre laboratoire s'engage à fournir des analyses de biologie médicale de haute qualité. Nous mettons notre expertise au service de votre santé avec une approche personnalisée et éthique.
                 </p>
 
                 <div class="features-list">
-                    <div *ngFor="let feat of features" class="feature-item">
+                    <div *ngFor="let feat of labData.features" class="feature-item">
                         <div class="feature-icon">
                             <i [class]="feat.icon"></i>
                         </div>
