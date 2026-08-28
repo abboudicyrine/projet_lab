@@ -1,0 +1,85 @@
+<!-- Floating Toggle Button -->
+<button 
+    (click)="toggleChat()" 
+    class="floating-chat-btn fixed bottom-6 right-6 z-[9999] w-14 h-14 rounded-full bg-[#0F6B6D] hover:bg-[#0A4F52] text-white shadow-[0_10px_25px_rgba(15,107,109,0.4)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer border-none"
+    aria-label="Ouvrir l'assistant M6LAB">
+    <i [class]="isOpen ? 'pi pi-times text-xl' : 'pi pi-comments text-2xl'"></i>
+    <span *ngIf="!isOpen" class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#25D366] rounded-full border-2 border-white"></span>
+</button>
+
+<!-- Chat Window Panel -->
+<div *ngIf="isOpen" 
+     class="chat-panel fixed bottom-24 right-4 sm:right-6 z-[9998] w-[calc(100vw-2rem)] sm:w-[380px] max-h-[560px] h-[520px] bg-white rounded-2xl border border-[#DCE7E7] shadow-[0_20px_50px_rgba(16,35,58,0.15)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+    
+    <!-- Panel Header -->
+    <div class="chat-header bg-[#0F6B6D] text-white p-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-white text-base font-bold shrink-0">
+                <i class="pi pi-shield"></i>
+            </div>
+            <div>
+                <h3 class="text-sm font-extrabold m-0 leading-tight">Assistant M6LAB</h3>
+                <p class="text-[11px] text-white/80 m-0 leading-tight">Comment puis-je vous aider ?</p>
+            </div>
+        </div>
+        <button (click)="closeChat()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition border-none bg-transparent cursor-pointer" aria-label="Fermer la discussion">
+            <i class="pi pi-times text-base"></i>
+        </button>
+    </div>
+
+    <!-- Scrollable Messages Area -->
+    <div #scrollContainer class="chat-messages p-4 flex-1 overflow-y-auto space-y-3.5 bg-[#F6FAFA]">
+        
+        <div *ngFor="let msg of messages" [class]="msg.sender === 'user' ? 'flex justify-end' : 'flex justify-start'">
+            <div [class]="msg.sender === 'user' ? 'user-bubble bg-[#0F6B6D] text-white rounded-2xl rounded-tr-none px-4 py-2.5 max-w-[85%] text-xs shadow-sm leading-relaxed' : 'bot-bubble bg-white text-[#10233A] border border-[#DCE7E7] rounded-2xl rounded-tl-none px-4 py-2.5 max-w-[90%] text-xs shadow-sm leading-relaxed'">
+                <p class="m-0 whitespace-pre-line">{{ msg.text }}</p>
+                
+                <!-- Action Buttons inside bot messages -->
+                <div *ngIf="msg.actions && msg.actions.length > 0" class="mt-2.5 pt-2 border-t border-gray-100 flex flex-col gap-1.5">
+                    <button *ngFor="let action of msg.actions" 
+                            (click)="handleAction(action)" 
+                            [class]="action.type === 'whatsapp' ? 'w-full py-1.5 px-3 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 border-none cursor-pointer' : 'w-full py-1.5 px-3 bg-[#0F6B6D] hover:bg-[#0A4F52] text-white rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 border-none cursor-pointer'">
+                        <i [class]="action.type === 'whatsapp' ? 'pi pi-whatsapp' : (action.type === 'phone' ? 'pi pi-phone' : 'pi pi-calendar')"></i>
+                        <span>{{ action.label }}</span>
+                    </button>
+                </div>
+
+                <span class="text-[9px] text-gray-400 block mt-1 text-right">{{ msg.timestamp | date:'HH:mm' }}</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Questions Carousel / Tags -->
+    <div class="quick-questions px-3 py-2 bg-white border-t border-[#DCE7E7] shrink-0">
+        <span class="text-[10px] font-bold text-gray-400 block mb-1.5 px-1 uppercase tracking-wider">Questions fréquentes :</span>
+        <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <button *ngFor="let q of quickQuestions" 
+                    (click)="handleQuickQuestion(q)" 
+                    class="px-2.5 py-1 bg-[#F6FAFA] hover:bg-[#0F6B6D]/10 text-[#0F6B6D] border border-[#DCE7E7] rounded-full text-[11px] font-medium whitespace-nowrap transition cursor-pointer shrink-0">
+                {{ q.text }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="chat-input-bar p-3 bg-white border-t border-[#DCE7E7] shrink-0">
+        <form (ngSubmit)="onSendMessage()" class="flex items-center gap-2">
+            <input 
+                type="text" 
+                [(ngModel)]="userInput" 
+                name="userInput"
+                placeholder="Écrivez votre question..." 
+                class="flex-1 py-2 px-3 bg-[#F6FAFA] border border-[#DCE7E7] rounded-xl text-xs text-[#10233A] focus:outline-none focus:border-[#0F6B6D] focus:ring-1 focus:ring-[#0F6B6D] transition"
+            />
+            <button 
+                type="submit" 
+                [disabled]="!userInput.trim()"
+                class="w-9 h-9 rounded-xl bg-[#0F6B6D] hover:bg-[#0A4F52] disabled:opacity-40 text-white flex items-center justify-center transition border-none cursor-pointer shrink-0"
+                aria-label="Envoyer le message">
+                <i class="pi pi-send text-xs"></i>
+            </button>
+        </form>
+    </div>
+
+</div>

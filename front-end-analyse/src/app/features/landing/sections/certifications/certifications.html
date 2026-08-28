@@ -1,0 +1,101 @@
+<section id="certifications" class="certifications-section py-20 bg-white">
+    <div class="certifications-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="section-header text-center max-w-3xl mx-auto mb-16">
+            <span class="section-badge inline-block px-4 py-1.5 bg-[#0F6B6D]/10 text-[#0F6B6D] rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                QUALITÉ & CONFIANCE
+            </span>
+            <h2 class="section-title text-3xl sm:text-4xl lg:text-5xl font-black text-[#10233A] mb-4 tracking-tight">
+                Certifications & Accréditations
+            </h2>
+            <p class="section-subtitle text-base sm:text-lg text-[#617083] leading-relaxed">
+                M6LAB s'engage à garantir la qualité, la fiabilité et la sécurité de ses prestations.
+            </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="certifications-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+            
+            <div *ngFor="let cert of certifications" 
+                 class="cert-card bg-[#F6FAFA] rounded-[20px] p-6 sm:p-8 border border-[#DCE7E7] shadow-[0_10px_30px_rgba(15,107,109,0.04)] flex flex-col justify-between transition-all duration-300 hover:shadow-[0_15px_40px_rgba(15,107,109,0.1)]">
+                
+                <div>
+                    <!-- Image Preview (if present) -->
+                    <div *ngIf="cert.imageUrl" class="img-preview mb-6 rounded-xl overflow-hidden border border-[#DCE7E7] bg-white h-48 flex items-center justify-center">
+                        <img [src]="cert.imageUrl" [alt]="cert.title" class="max-h-full max-w-full object-contain p-4" />
+                    </div>
+
+                    <!-- Type & Status Badges -->
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span [class]="cert.type === 'convention' ? 'px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full inline-flex items-center gap-1.5' : 'px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full inline-flex items-center gap-1.5'">
+                            <i [class]="cert.type === 'convention' ? 'pi pi-verified text-emerald-600' : 'pi pi-shield text-amber-600'"></i>
+                            {{ cert.type === 'convention' ? 'Convention / Partenariat' : 'Accréditation Officielle' }}
+                        </span>
+
+                        <span *ngIf="cert.verified" class="text-[11px] font-semibold text-gray-500 flex items-center gap-1">
+                            <i class="pi pi-check text-emerald-600"></i> Valide
+                        </span>
+                    </div>
+
+                    <!-- Title & Organization -->
+                    <h3 class="text-xl font-extrabold text-[#10233A] mb-1 leading-snug">
+                        {{ cert.title }}
+                    </h3>
+                    <p class="text-xs font-bold text-[#0F6B6D] mb-4">
+                        {{ cert.organization }}
+                    </p>
+
+                    <!-- Description (if present) -->
+                    <p *ngIf="cert.description" class="text-xs text-[#617083] leading-relaxed mb-4">
+                        {{ cert.description }}
+                    </p>
+
+                    <!-- Certificate Metadata (Only displayed if field contains data) -->
+                    <div *ngIf="cert.certificateNumber || cert.issueDate || cert.expiryDate || cert.notes" 
+                         class="meta-list space-y-1.5 text-xs text-[#617083] pt-2 border-t border-[#DCE7E7]/60 mb-4">
+                        <div *ngIf="cert.certificateNumber" class="flex justify-between">
+                            <span class="font-medium">Référence :</span>
+                            <span class="font-bold text-[#10233A]">{{ cert.certificateNumber }}</span>
+                        </div>
+                        <div *ngIf="cert.issueDate" class="flex justify-between">
+                            <span class="font-medium">Délivré le :</span>
+                            <span class="font-bold text-[#10233A]">{{ cert.issueDate }}</span>
+                        </div>
+                        <div *ngIf="cert.expiryDate" class="flex justify-between">
+                            <span class="font-medium">Date d'expiration :</span>
+                            <span class="font-bold text-[#10233A]">{{ cert.expiryDate }}</span>
+                        </div>
+                        <div *ngIf="cert.notes" class="flex justify-between">
+                            <span class="font-medium">Statut :</span>
+                            <span class="font-bold text-[#10233A]">{{ cert.notes }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document Button (if documentUrl present) -->
+                <div *ngIf="cert.documentUrl" class="pt-4 border-t border-[#DCE7E7]">
+                    <button (click)="openDocument(cert.documentUrl)" 
+                            class="w-full py-2.5 px-4 bg-[#0F6B6D] hover:bg-[#0A4F52] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer border-none">
+                        <i class="pi pi-file-pdf"></i>
+                        <span>Voir le certificat</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Quality Commitment Footer Note -->
+        <div class="quality-commitment-banner mt-12 p-6 rounded-2xl bg-[#F6FAFA] border border-[#DCE7E7] max-w-3xl mx-auto text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#0F6B6D]/10 text-[#0F6B6D] text-xl mb-3">
+                <i class="pi pi-shield"></i>
+            </div>
+            <h4 class="text-base font-bold text-[#10233A] mb-1">Engagement Qualité M6LAB</h4>
+            <p class="text-xs text-[#617083] leading-relaxed">
+                Toutes nos analyses respectent scrupuleusement les exigences réglementaires et les normes de bonnes pratiques de biologie médicale. Les documents officiels d'accréditations ISO seront publiés dès réception des originaux.
+            </p>
+        </div>
+
+    </div>
+</section>

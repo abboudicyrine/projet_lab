@@ -2,6 +2,7 @@ export interface Certification {
   id: string;
   title: string;
   organization: string;
+  type?: 'convention' | 'accreditation' | 'certification';
   certificateNumber?: string;
   issueDate?: string;
   expiryDate?: string;
@@ -9,5 +10,6 @@ export interface Certification {
   documentUrl?: string;
   verified: boolean;
   active: boolean;
+  description?: string;
   notes?: string;
 }

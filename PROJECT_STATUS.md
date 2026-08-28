@@ -5,58 +5,63 @@ The **Medical Analysis Project** (Laboratoire d'Analyses Médicales M6LAB — Dr
 
 ---
 
-# V2 — M6LAB Branding & Contact UI Refresh (COMPLETED)
+# V2 — Professional Laboratory Showcase Website
+
+## V2.4.1 — Chatbot Answer Mapping Fix (COMPLETED)
 
 ### 1. Objective
-Refactor the entire showcase website visual identity to M6LAB, apply the new premium medical-laboratory color palette globally, and completely redesign the Contact & Appointment section for exceptional visual quality, spacing, and mobile responsiveness.
+Fix intent detection conflicts, eliminate 400ms artificial typing delays for quick questions, prevent duplicate message rendering, and ensure CNAM inquiries strictly output verified convention answers instead of address details.
 
-### 2. M6LAB Color Palette Applied Globally
-* **Primary**: `#0F6B6D` (`--m6-primary` / `--primary`)
-* **Primary Dark**: `#0A4F52` (`--m6-primary-dark` / `--primary-dark`)
-* **Secondary**: `#2E7FA3` (`--m6-secondary` / `--secondary`)
-* **Accent**: `#D9A441` (`--m6-accent` / `--accent`)
-* **Success / WhatsApp**: `#25D366` (`--m6-success`)
-* **Background**: `#F6FAFA` (`--m6-bg` / `--surface`)
-* **Card Background**: `#FFFFFF` (`--m6-card` / `--white`)
-* **Main Text**: `#10233A` (`--m6-text` / `--text`)
-* **Secondary Text**: `#617083` (`--m6-text-muted` / `--text-muted`)
-* **Borders**: `#DCE7E7` (`--m6-border` / `--border`)
+### 2. Actions Taken & Fixes Implemented
+* **Strong Intent System**: Implemented `ChatbotIntent` type (`'medical' | 'cnam' | 'appointment' | 'whatsapp' | 'phone' | 'hours' | 'address' | 'services' | 'unknown'`) with a strict evaluation hierarchy:
+  1. `medical` (disclaimers for interpretation, medication, diagnosis)
+  2. `cnam` (strict priority over address!)
+  3. `appointment`
+  4. `whatsapp`
+  5. `phone`
+  6. `hours`
+  7. `address` (removed ambiguous `'ou'` substring match)
+  8. `services`
+  9. `unknown` (fallback)
+* **CNAM Fix**: Clicking *"Êtes-vous conventionné CNAM ?"* or typing *"cnam"* now strictly outputs: *"Oui, M6LAB est conventionné CNAM."*
+* **Deterministic Quick Questions**: Bound `quickQuestions` to explicit `QuickQuestionItem` objects containing `intent`, guaranteeing 100% accurate responses without string parsing errors.
+* **0-Delay Direct Response**: Removed artificial `setTimeout(..., 400)` delays. User clicks or text submissions trigger immediate bot answers.
+* **Single Message Handling**: Fixed event handlers to ensure 1 user message triggers exactly 1 bot response without duplicate pushes.
+* **Angular Auto-Scroll**: Implemented `scrollToBottom()` method inside `pushBotMessage()` with safe ViewChild container scrolling.
 
-### 3. Contact & Appointment Section Redesign
-* **Desktop Ratio**: 40% Left Info Card (5 cols) / 60% Right Appointment Form Card (7 cols).
-* **Section Header**:
-  * Badge: `CONTACTEZ-NOUS`
-  * Title: `Nous sommes à votre écoute`
-  * Subtitle: `Notre équipe est à votre disposition à El Mourouj pour toute information ou prise de rendez-vous.`
-* **Left Contact Card**:
-  * Top M6LAB brand area with rating badge (`4.6 / 5` ★★★★★ `9 avis Google`) and CNAM convention badge.
-  * Information blocks with custom icon containers (`#0F6B6D` background, `#D9A441` accent icons):
-    1. **Adresse**: `Av. 14 janvier, immeuble Hamza, RDC Locaux 6+7, El Mourouj 2074, Tunisie`
-    2. **Téléphone**: `55 363 223` with direct `Appeler` button (`tel:+21655363223`)
-    3. **WhatsApp**: `55 363 223` with green `Discuter` button (`https://wa.me/21655363223`)
-    4. **Horaires d'ouverture**: Cleanly grouped schedule:
-       * Lundi – Vendredi: `07:00 – 19:00`
-       * Samedi: `07:00 – 15:00`
-       * Dimanche: `Fermé` (Highlighted in red)
-* **Right Appointment Form Card**:
-  * Title: `Prendre rendez-vous`
-  * Reactive Form in a 2-column desktop grid for input controls (`fullName`, `phone`, `email`, `service`, `preferredDate`, `preferredTime`), full-width textarea for `message`, consent checkbox (*"J'accepte d'être contacté par le laboratoire concernant ma demande."*), primary CTA button (`Envoyer ma demande`), and privacy disclaimer.
+### 3. Files Modified
+* `chatbot.ts` (`src/app/features/landing/sections/chatbot/chatbot.ts`): Updated intent matcher, priority rules, exact CNAM response, and direct response logic.
+* `chatbot.html` (`src/app/features/landing/sections/chatbot/chatbot.html`): Bound quick questions loop to `q.text` and added phone action icon.
 
-### 4. Files Modified
-* `styles.scss` (`src/assets/styles.scss`): Defined global `:root` CSS variables for the M6LAB color palette.
-* `laboratory-info.model.ts` (`src/app/core/model/laboratory-info.model.ts`): Added `GroupedOpeningHour` interface.
-* `laboratory.data.ts` (`src/app/core/data/laboratory.data.ts`): Updated `LABORATORY_DATA` with M6LAB full title, short name, and grouped opening hours.
-* `header.html` (`src/app/core/layout/header/header.html`): Updated logo brand text to `M6LAB`.
-* `footer.html` (`src/app/core/layout/footer/footer.html`): Updated logo brand text to `M6LAB`.
-* `hero.html` (`src/app/features/landing/sections/hero/hero.html`): Updated headline to highlight `M6LAB`.
-* `contact.html` (`src/app/features/landing/sections/contact/contact.html`): Rebuilt two-column layout with M6LAB card, rating badge, grouped opening hours, and 2-column form grid.
-* `contact.scss` (`src/app/features/landing/sections/contact/contact.scss`): Streamlined SCSS to work seamlessly with Tailwind CSS classes while remaining under strict style budget limits.
-
-### 5. Build Verification
+### 4. Build Verification (V2.4.1)
 * **Command**: `npm run build` (`ng build`)
-* **Compilation Status**: **SUCCESSFUL** (Code 0, 0 TypeScript/Angular compilation errors).
+* **Compilation Status**: **SUCCESSFUL** (Code 0, 0 TypeScript/Angular errors).
 * **Output Path**: `dist/sakai-ng`
-* **Bundle Size**: 757.05 kB total initial bundle.
+* **Bundle Size**: 799.07 kB total initial bundle.
+
+---
+
+## V2.4 — M6LAB Chatbot (COMPLETED)
+
+* Floating chatbot assistant with centralized laboratory data integration and medical safety disclaimers.
+
+---
+
+## V2.3.1 — Clean Certification Duplication & Clarify News vs Certifications (COMPLETED)
+
+* Cleaned news data and established Certifications as the single source of truth for quality credentials.
+
+---
+
+## V2.2 — Contact & Rendez-vous (M6LAB Integration - COMPLETED)
+
+* Official M6LAB address, phone, WhatsApp (`+216 55 363 223`), Google Rating (`4.6 ★★★★★ 9 avis Google`), grouped daily opening hours, and Reactive Appointment Form.
+
+---
+
+## V2.1 — Real Data Architecture (COMPLETED)
+
+* Centralized laboratory info (`LABORATORY_DATA`), services (`LABORATORY_SERVICES_DATA`), FAQs (`FAQ_DATA`), news (`NEWS_DATA`), and certifications (`CERTIFICATIONS_DATA`).
 
 ---
 
