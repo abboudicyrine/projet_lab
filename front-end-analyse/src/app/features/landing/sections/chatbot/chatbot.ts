@@ -199,7 +199,7 @@ export class Chatbot implements OnInit, AfterViewChecked {
       case 'appointment':
         this.pushBotMessage(
           "Vous pouvez prendre rendez-vous directement depuis la section « Prendre rendez-vous » du site.",
-          [{ label: 'Prendre rendez-vous', type: 'scroll', target: 'contact' }]
+          [{ label: 'Prendre rendez-vous', type: 'scroll', target: 'appointment' }]
         );
         break;
 

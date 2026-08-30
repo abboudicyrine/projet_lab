@@ -7,37 +7,48 @@ The **Medical Analysis Project** (Laboratoire d'Analyses Médicales M6LAB — Dr
 
 # V2 — Professional Laboratory Showcase Website
 
-## V2.4.1 — Chatbot Answer Mapping Fix (COMPLETED)
+## V2.5.1 — Appointment Form UI Polish (COMPLETED)
 
 ### 1. Objective
-Fix intent detection conflicts, eliminate 400ms artificial typing delays for quick questions, prevent duplicate message rendering, and ensure CNAM inquiries strictly output verified convention answers instead of address details.
+Refine the spacing, layout grid, input height, icon alignment, and vertical flow of the `#appointment` section form card without altering business logic or implementing backend email integration.
 
-### 2. Actions Taken & Fixes Implemented
-* **Strong Intent System**: Implemented `ChatbotIntent` type (`'medical' | 'cnam' | 'appointment' | 'whatsapp' | 'phone' | 'hours' | 'address' | 'services' | 'unknown'`) with a strict evaluation hierarchy:
-  1. `medical` (disclaimers for interpretation, medication, diagnosis)
-  2. `cnam` (strict priority over address!)
-  3. `appointment`
-  4. `whatsapp`
-  5. `phone`
-  6. `hours`
-  7. `address` (removed ambiguous `'ou'` substring match)
-  8. `services`
-  9. `unknown` (fallback)
-* **CNAM Fix**: Clicking *"Êtes-vous conventionné CNAM ?"* or typing *"cnam"* now strictly outputs: *"Oui, M6LAB est conventionné CNAM."*
-* **Deterministic Quick Questions**: Bound `quickQuestions` to explicit `QuickQuestionItem` objects containing `intent`, guaranteeing 100% accurate responses without string parsing errors.
-* **0-Delay Direct Response**: Removed artificial `setTimeout(..., 400)` delays. User clicks or text submissions trigger immediate bot answers.
-* **Single Message Handling**: Fixed event handlers to ensure 1 user message triggers exactly 1 bot response without duplicate pushes.
-* **Angular Auto-Scroll**: Implemented `scrollToBottom()` method inside `pushBotMessage()` with safe ViewChild container scrolling.
+### 2. Improvements Implemented
+* **Card Container Padding**: Set card padding to `32px` top/bottom and `40px` left/right on desktop (`sm:px-10 sm:py-8`), and `20px` on mobile (`p-5`). Card height fits content naturally without fixed min-height.
+* **Grid Spacing**: Configured a balanced 2-column desktop grid (`gap-x-6 gap-y-4` — 24px horizontal gap, 16–18px row gap).
+* **Control Height & Icon Alignment**: Input and select controls set to a uniform `46px` height (`h-[46px]`). Icons positioned at `left-3.5 top-1/2 -translate-y-1/2` with input padding `pl-10 pr-3.5`, guaranteeing zero text/placeholder overlap.
+* **Message Textarea**: Reduced height to `105px` (`h-[105px]`) for a clean, compact presentation.
+* **Consent & Submit Spacing**: Positioned consent checkbox `20px` below message (`mt-5`), full-width CTA submit button (`h-[48px]`, `#0F6B6D`) `24px` below consent (`mt-6`), and privacy disclaimer `14px` below button (`mt-3.5`).
 
 ### 3. Files Modified
-* `chatbot.ts` (`src/app/features/landing/sections/chatbot/chatbot.ts`): Updated intent matcher, priority rules, exact CNAM response, and direct response logic.
-* `chatbot.html` (`src/app/features/landing/sections/chatbot/chatbot.html`): Bound quick questions loop to `q.text` and added phone action icon.
+* `appointment.html` (`src/app/features/landing/sections/appointment/appointment.html`): Updated card padding, 46px control height, icon positioning, 105px textarea, and vertical spacing.
+* `appointment.scss` (`src/app/features/landing/sections/appointment/appointment.scss`): Streamlined SCSS.
 
-### 4. Build Verification (V2.4.1)
+### 4. Build Verification (V2.5.1)
 * **Command**: `npm run build` (`ng build`)
 * **Compilation Status**: **SUCCESSFUL** (Code 0, 0 TypeScript/Angular errors).
 * **Output Path**: `dist/sakai-ng`
-* **Bundle Size**: 799.07 kB total initial bundle.
+* **Bundle Size**: 772.66 kB total initial bundle.
+
+### 5. Next Step
+* **V2.5.2 — Appointment Email Submission**
+
+---
+
+## V2.5 — Split Contact and Appointment Into Two Independent Sections (COMPLETED)
+
+* Independent `#contact` (4-card info grid) and `#appointment` (spacious form card) sections.
+
+---
+
+## V2.4.2 — FAQ Removed From Public Landing Page (COMPLETED)
+
+* Removed public FAQ accordion section; floating Chatbot serves as primary interactive help tool.
+
+---
+
+## V2.4.1 — Chatbot Answer Mapping Fix (COMPLETED)
+
+* Strong intent system (`ChatbotIntent`), 0-delay deterministic quick questions, CNAM priority fix.
 
 ---
 

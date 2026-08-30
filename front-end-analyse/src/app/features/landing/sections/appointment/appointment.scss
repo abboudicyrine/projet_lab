@@ -1,0 +1,12 @@
+.appointment-section {
+    position: relative;
+}
+
+.field-group {
+    input, select, textarea {
+        font-family: inherit;
+        &:focus {
+            outline: none;
+        }
+    }
+}

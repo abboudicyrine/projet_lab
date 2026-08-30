@@ -26,8 +26,8 @@ export class Header implements OnInit {
       { label: 'À propos', command: () => this.scrollTo('about') },
       { label: 'Certifications', command: () => this.scrollTo('certifications') },
       { label: 'Actualités', command: () => this.scrollTo('news') },
-      { label: 'FAQ', command: () => this.scrollTo('faq') },
-      { label: 'Contact', command: () => this.scrollTo('contact') }
+      { label: 'Contact', command: () => this.scrollTo('contact') },
+      { label: 'Rendez-vous', command: () => this.scrollTo('appointment') }
     ];
   }
 
